@@ -176,7 +176,7 @@ for (const path of htmlFiles) {
         ? 'https://abderrahmane-elfajri.github.io/agence_web4u/ar/thank-you.html'
         : 'https://abderrahmane-elfajri.github.io/agence_web4u/thank-you.html';
     const deployedPageUrl = `https://abderrahmane-elfajri.github.io/agence_web4u/${rel}`;
-    html = html.replace(/action="https:\/\/formsubmit\.co\/[^"]+"/, 'action="https://formsubmit.co/agenceweb4u@gmail.com"');
+    html = html.replace(/<form class="form-grid"[^>]*>/, '<form class="form-grid" action="https://script.google.com/macros/s/AKfycbzUT4xjw0pw8UHF7MeOvYm6A6IQT7aaqmpDV82rbkHSC93SZm3tllacF6bL2hQB4LXlrQ/exec" method="POST" data-async-form data-success="thank-you.html">');
     if (html.includes('name="_next"')) {
       html = html.replace(/name="_next" value="[^"]+"/, `name="_next" value="${thankYouUrl}"`);
     } else {
