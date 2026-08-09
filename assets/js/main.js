@@ -222,7 +222,8 @@
       form.prepend(packInput);
 
       if (serviceSelect && !serviceSelect.value) {
-        const suggestedService = resolveServiceByKey(selectedService) || resolveService(selectedPack);
+        const exactOption = [...serviceSelect.options].find((option) => option.value === selectedService || option.textContent === selectedService);
+        const suggestedService = exactOption?.value || resolveServiceByKey(selectedService) || resolveService(selectedPack);
         if (suggestedService) serviceSelect.value = suggestedService;
       }
 
