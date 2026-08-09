@@ -169,16 +169,24 @@ for (const path of htmlFiles) {
   html = html.replace(/<img(?![^>]*\bdecoding=)([^>]+)>/g, '<img decoding="async"$1>');
 
   html = html.replace('name="_captcha" value="false"', 'name="_captcha" value="true"');
-  if (html.includes('<form class="form-grid"') && !html.includes('name="_next"')) {
+  if (html.includes('<form class="form-grid"')) {
     const thankYouUrl = locale === 'fr'
-      ? 'https://agenceweb4u.ma/fr/thank-you.html'
+      ? 'https://abderrahmane-elfajri.github.io/agence_web4u/fr/thank-you.html'
       : locale === 'ar'
-        ? 'https://agenceweb4u.ma/ar/thank-you.html'
-        : 'https://agenceweb4u.ma/thank-you.html';
-    html = html.replace(/(<input type="hidden" name="_template" value="table">)/, `$1<input type="hidden" name="_next" value="${thankYouUrl}">`);
-  }
-  if (html.includes('<form class="form-grid"') && !html.includes('name="_url"')) {
-    html = html.replace(/(<input type="hidden" name="_next" value="[^"]+">)/, `$1<input type="hidden" name="_url" value="${ownCanonical}">`);
+        ? 'https://abderrahmane-elfajri.github.io/agence_web4u/ar/thank-you.html'
+        : 'https://abderrahmane-elfajri.github.io/agence_web4u/thank-you.html';
+    const deployedPageUrl = `https://abderrahmane-elfajri.github.io/agence_web4u/${rel}`;
+    html = html.replace(/action="https:\/\/formsubmit\.co\/[^"]+"/, 'action="https://formsubmit.co/agenceweb4u@gmail.com"');
+    if (html.includes('name="_next"')) {
+      html = html.replace(/name="_next" value="[^"]+"/, `name="_next" value="${thankYouUrl}"`);
+    } else {
+      html = html.replace(/(<input type="hidden" name="_template" value="table">)/, `$1<input type="hidden" name="_next" value="${thankYouUrl}">`);
+    }
+    if (html.includes('name="_url"')) {
+      html = html.replace(/name="_url" value="[^"]+"/, `name="_url" value="${deployedPageUrl}"`);
+    } else {
+      html = html.replace(/(<input type="hidden" name="_next" value="[^"]+">)/, `$1<input type="hidden" name="_url" value="${deployedPageUrl}">`);
+    }
   }
   html = html.replace(/<input id="name" name="name" type="text" required>/g, '<input id="name" name="name" type="text" autocomplete="name" maxlength="80" required>');
   html = html.replace(/<input id="email" name="email" type="email" required>/g, '<input id="email" name="email" type="email" autocomplete="email" maxlength="120" required>');
