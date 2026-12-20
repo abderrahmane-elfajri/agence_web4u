@@ -15,8 +15,8 @@ Edit source files outside `dist`. The `dist` directory is generated and should n
 
 - Upload only the generated `dist` directory.
 - Apache hosting uses `.htaccess`; Netlify and compatible static hosts use `_headers`.
-- Confirm HTTPS and the canonical `agenceweb4u.ma` hostname after deployment.
-- Submit `https://agenceweb4u.ma/sitemap.xml` to search engines.
+- Confirm HTTPS and the canonical `agenceweb4u.com` hostname after deployment.
+- Submit `https://agenceweb4u.com/sitemap.xml` to search engines.
 - FormSubmit must be activated for `agenceweb4u@gmail.com` from the confirmation email before contact forms can deliver leads.
 
 ## Content that must remain factual

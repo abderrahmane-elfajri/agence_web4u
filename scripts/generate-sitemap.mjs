@@ -40,8 +40,8 @@ for (const filePath of files) {
   let priority = '0.7';
   let changefreq = 'weekly';
 
-  if (loc === 'https://agenceweb4u.ma/' || loc.endsWith('/index.html')) {
-    priority = loc === 'https://agenceweb4u.ma/' ? '1.0' : '0.9';
+  if (loc === 'https://agenceweb4u.com/' || loc.endsWith('/index.html')) {
+    priority = loc === 'https://agenceweb4u.com/' ? '1.0' : '0.9';
     changefreq = 'weekly';
   } else if (loc.includes('services.html') || loc.includes('portfolio.html') || loc.includes('contact.html')) {
     priority = '0.9';
@@ -70,8 +70,8 @@ const entries = Array.from(entriesMap.values());
 
 // Sort entries: root first, then by priority descending, then loc
 entries.sort((a, b) => {
-  if (a.loc === 'https://agenceweb4u.ma/') return -1;
-  if (b.loc === 'https://agenceweb4u.ma/') return 1;
+  if (a.loc === 'https://agenceweb4u.com/') return -1;
+  if (b.loc === 'https://agenceweb4u.com/') return 1;
   const pDiff = parseFloat(b.priority) - parseFloat(a.priority);
   if (pDiff !== 0) return pDiff;
   return a.loc.localeCompare(b.loc);

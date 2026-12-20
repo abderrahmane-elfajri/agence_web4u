@@ -38,7 +38,7 @@ const footers = {
         <ul>
           <li><a href="tel:+212694360941">+212 694-360941</a></li>
           <li><a href="mailto:agenceweb4u@gmail.com">agenceweb4u@gmail.com</a></li>
-          <li><a href="https://agenceweb4u.ma">agenceweb4u.ma</a></li>
+          <li><a href="https://agenceweb4u.com">agenceweb4u.com</a></li>
           <li>Morocco</li>
         </ul>
       </div>
@@ -67,7 +67,7 @@ const footers = {
         <ul>
           <li><a href="tel:+212694360941">+212 694-360941</a></li>
           <li><a href="mailto:agenceweb4u@gmail.com">agenceweb4u@gmail.com</a></li>
-          <li><a href="https://agenceweb4u.ma">agenceweb4u.ma</a></li>
+          <li><a href="https://agenceweb4u.com">agenceweb4u.com</a></li>
           <li>Maroc</li>
         </ul>
       </div>
@@ -96,7 +96,7 @@ const footers = {
         <ul>
           <li><a href="tel:+212694360941">+212 694-360941</a></li>
           <li><a href="mailto:agenceweb4u@gmail.com">agenceweb4u@gmail.com</a></li>
-          <li><a href="https://agenceweb4u.ma">agenceweb4u.ma</a></li>
+          <li><a href="https://agenceweb4u.com">agenceweb4u.com</a></li>
           <li>المغرب</li>
         </ul>
       </div>
@@ -180,9 +180,9 @@ for (const path of htmlFiles) {
   html = html.replace('</head>', `  <link rel="apple-touch-icon" sizes="180x180" href="${prefix}assets/images/brand/apple-touch-icon.png">\n  <link rel="icon" type="image/png" sizes="32x32" href="${prefix}assets/images/brand/favicon.png">\n</head>`);
 
   // Ensure og:image
-  html = html.replace(/<meta property="og:image" content="[^"]+">/g, '<meta property="og:image" content="https://agenceweb4u.ma/assets/images/social/social-share-web4u.jpg">');
+  html = html.replace(/<meta property="og:image" content="[^"]+">/g, '<meta property="og:image" content="https://agenceweb4u.com/assets/images/social/social-share-web4u.jpg">');
   if (html.includes('name="twitter:card"') && !html.includes('name="twitter:image"')) {
-    html = html.replace(/(<meta name="twitter:card"[^>]+>)/, '$1\n  <meta name="twitter:image" content="https://agenceweb4u.ma/assets/images/social/social-share-web4u.jpg">');
+    html = html.replace(/(<meta name="twitter:card"[^>]+>)/, '$1\n  <meta name="twitter:image" content="https://agenceweb4u.com/assets/images/social/social-share-web4u.jpg">');
   }
 
   // Ensure skip-link & landmarks
@@ -292,9 +292,9 @@ for (const path of htmlFiles) {
 
   // Canonical & Alternates
   const slug = page === 'index.html' ? '' : page;
-  const canonicalEn = isInsight ? `https://agenceweb4u.ma/insights/${page}` : `https://agenceweb4u.ma/${slug}`;
-  const canonicalFr = isInsight ? `https://agenceweb4u.ma/fr/insights/${page}` : `https://agenceweb4u.ma/fr/${page}`;
-  const canonicalAr = isInsight ? `https://agenceweb4u.ma/ar/insights/${page}` : `https://agenceweb4u.ma/ar/${page}`;
+  const canonicalEn = isInsight ? `https://agenceweb4u.com/insights/${page}` : `https://agenceweb4u.com/${slug}`;
+  const canonicalFr = isInsight ? `https://agenceweb4u.com/fr/insights/${page}` : `https://agenceweb4u.com/fr/${page}`;
+  const canonicalAr = isInsight ? `https://agenceweb4u.com/ar/insights/${page}` : `https://agenceweb4u.com/ar/${page}`;
   const ownCanonical = locale === 'fr' ? canonicalFr : locale === 'ar' ? canonicalAr : canonicalEn;
   html = html.replace(/<link rel="canonical" href="[^"]+">/, `<link rel="canonical" href="${ownCanonical}">`);
   html = html.replace(/\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g, '');
@@ -309,11 +309,11 @@ for (const path of htmlFiles) {
   // Contact form normalization (CRITICAL: removes abderrahmane-elfajri.github.io)
   if (html.includes('<form class="form-grid"')) {
     const thankYouUrl = locale === 'fr'
-      ? 'https://agenceweb4u.ma/fr/thank-you.html'
+      ? 'https://agenceweb4u.com/fr/thank-you.html'
       : locale === 'ar'
-        ? 'https://agenceweb4u.ma/ar/thank-you.html'
-        : 'https://agenceweb4u.ma/thank-you.html';
-    const deployedPageUrl = `https://agenceweb4u.ma/${rel}`;
+        ? 'https://agenceweb4u.com/ar/thank-you.html'
+        : 'https://agenceweb4u.com/thank-you.html';
+    const deployedPageUrl = `https://agenceweb4u.com/${rel}`;
     html = html.replace(/<form class="form-grid"[^>]*>/, '<form class="form-grid" action="https://script.google.com/macros/s/AKfycbzUT4xjw0pw8UHF7MeOvYm6A6IQT7aaqmpDV82rbkHSC93SZm3tllacF6bL2hQB4LXlrQ/exec" method="POST" data-async-form data-success="thank-you.html">');
     if (html.includes('name="_next"')) {
       html = html.replace(/name="_next" value="[^"]+"/, `name="_next" value="${thankYouUrl}"`);
@@ -325,7 +325,7 @@ for (const path of htmlFiles) {
     } else {
       html = html.replace(/(<input type="hidden" name="_next" value="[^"]+">)/, `$1<input type="hidden" name="_url" value="${deployedPageUrl}">`);
     }
-    html = html.replaceAll('https://abderrahmane-elfajri.github.io/agence_web4u/', 'https://agenceweb4u.ma/');
+    html = html.replaceAll('https://abderrahmane-elfajri.github.io/agence_web4u/', 'https://agenceweb4u.com/');
   }
 
   // Fix badges

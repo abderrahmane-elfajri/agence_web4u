@@ -245,7 +245,7 @@ const footers = {
     <div class="container footer-grid">
       <div><h2>AGENCE WEB4U</h2><p class="meta">Premium digital agency in Morocco specialized in websites, SEO, social media, Meta Ads, branding, and digital marketing.</p></div>
       <div><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div><h3>Contact</h3><ul><li><a href="tel:+212694360941">+212 694-360941</a></li><li><a href="mailto:agenceweb4u@gmail.com">agenceweb4u@gmail.com</a></li><li><a href="https://agenceweb4u.ma">agenceweb4u.ma</a></li><li>Morocco</li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="tel:+212694360941">+212 694-360941</a></li><li><a href="mailto:agenceweb4u@gmail.com">agenceweb4u@gmail.com</a></li><li><a href="https://agenceweb4u.com">agenceweb4u.com</a></li><li>Morocco</li></ul></div>
     </div>
     <p class="footer-legal"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
   </footer>
@@ -264,7 +264,7 @@ const footers = {
     <div class="container footer-grid">
       <div><h2>AGENCE WEB4U</h2><p class="meta">Agence digitale premium au Maroc spécialisée en création de sites web, SEO, réseaux sociaux, Meta Ads, branding et marketing digital.</p></div>
       <div><h3>Liens rapides</h3><ul><li><a href="index.html">Accueil</a></li><li><a href="about.html">À propos</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div><h3>Contact</h3><ul><li><a href="tel:+212694360941">+212 694-360941</a></li><li><a href="mailto:agenceweb4u@gmail.com">agenceweb4u@gmail.com</a></li><li><a href="https://agenceweb4u.ma">agenceweb4u.ma</a></li><li>Maroc</li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="tel:+212694360941">+212 694-360941</a></li><li><a href="mailto:agenceweb4u@gmail.com">agenceweb4u@gmail.com</a></li><li><a href="https://agenceweb4u.com">agenceweb4u.com</a></li><li>Maroc</li></ul></div>
     </div>
     <p class="footer-legal"><a href="privacy.html">Confidentialité</a> · <a href="terms.html">Conditions</a></p>
   </footer>
@@ -283,7 +283,7 @@ const footers = {
     <div class="container footer-grid">
       <div><h2>AGENCE WEB4U</h2><p class="meta">وكالة رقمية متميزة في المغرب متخصصة في تصميم المواقع، SEO، إدارة السوشيال ميديا، إعلانات ميتا، الهوية البصرية، والتسويق الرقمي.</p></div>
       <div><h3>روابط سريعة</h3><ul><li><a href="index.html">الرئيسية</a></li><li><a href="about.html">من نحن</a></li><li><a href="services.html">الخدمات</a></li><li><a href="portfolio.html">الأعمال</a></li><li><a href="blog.html">المدونة</a></li><li><a href="contact.html">اتصل بنا</a></li></ul></div>
-      <div><h3>التواصل</h3><ul><li><a href="tel:+212694360941">+212 694-360941</a></li><li><a href="mailto:agenceweb4u@gmail.com">agenceweb4u@gmail.com</a></li><li><a href="https://agenceweb4u.ma">agenceweb4u.ma</a></li><li>المغرب</li></ul></div>
+      <div><h3>التواصل</h3><ul><li><a href="tel:+212694360941">+212 694-360941</a></li><li><a href="mailto:agenceweb4u@gmail.com">agenceweb4u@gmail.com</a></li><li><a href="https://agenceweb4u.com">agenceweb4u.com</a></li><li>المغرب</li></ul></div>
     </div>
     <p class="footer-legal"><a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></p>
   </footer>
@@ -303,7 +303,7 @@ const footers = {
 const makeSchema = (locale, t) => {
   const isEn = locale === 'en';
   const isFr = locale === 'fr';
-  const pageUrl = isEn ? 'https://agenceweb4u.ma/services.html' : isFr ? 'https://agenceweb4u.ma/fr/services.html' : 'https://agenceweb4u.ma/ar/services.html';
+  const pageUrl = isEn ? 'https://agenceweb4u.com/services.html' : isFr ? 'https://agenceweb4u.com/fr/services.html' : 'https://agenceweb4u.com/ar/services.html';
 
   const schema = {
     '@context': 'https://schema.org',
@@ -314,7 +314,7 @@ const makeSchema = (locale, t) => {
         'provider': {
           '@type': 'Organization',
           'name': 'Agence Web4U',
-          'url': 'https://agenceweb4u.ma',
+          'url': 'https://agenceweb4u.com',
           'telephone': '+212694360941',
           'email': 'agenceweb4u@gmail.com'
         },

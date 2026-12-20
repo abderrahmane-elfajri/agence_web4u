@@ -3,8 +3,8 @@ DirectoryIndex index.html
 
 RewriteEngine On
 RewriteCond %{HTTPS} !=on [OR]
-RewriteCond %{HTTP_HOST} !^agenceweb4u\.ma$ [NC]
-RewriteRule ^ https://agenceweb4u.ma%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} !^agenceweb4u\.com$ [NC]
+RewriteRule ^ https://agenceweb4u.com%{REQUEST_URI} [R=301,L]
 
 ErrorDocument 404 /404.html
 
