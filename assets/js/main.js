@@ -65,9 +65,13 @@
     else navExtra.append(themeButton);
   }
 
-  if (header) {
+  const stickyCta = document.querySelector('.sticky-cta');
+  if (header || stickyCta) {
+    const threshold = document.body.classList.contains('home-page') ? 320 : 120;
     const onScroll = () => {
-      header.classList.toggle('scrolled', window.scrollY > 24);
+      const y = window.scrollY;
+      header?.classList.toggle('scrolled', y > 24);
+      stickyCta?.classList.toggle('is-visible', y > threshold);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -86,6 +90,44 @@
     const menuLabels = labels[language] || labels.en;
     const focusableSelector = 'a[href], button:not([disabled])';
 
+    let backdrop = document.querySelector('.menu-backdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.className = 'menu-backdrop';
+      document.body.append(backdrop);
+    }
+
+    const drawerActionLabels = {
+      en: { quote: 'Get a Free Quote', whatsapp: 'Contact on WhatsApp' },
+      fr: { quote: 'Obtenir un devis gratuit', whatsapp: 'Contacter sur WhatsApp' },
+      ar: { quote: 'احصل على عرض سعر', whatsapp: 'تواصل عبر واتساب' }
+    };
+    const drawerLabels = drawerActionLabels[language] || drawerActionLabels.en;
+
+    const contactPath = window.location.pathname.includes('/insights/') ? '../contact.html' : 'contact.html';
+    const headerLangSwitcher = document.querySelector('.lang-switcher');
+
+    let drawerActions = navLinks.querySelector('.nav-drawer-actions');
+    if (!drawerActions) {
+      drawerActions = document.createElement('div');
+      drawerActions.className = 'nav-drawer-actions';
+      drawerActions.innerHTML = `
+        <a href="${contactPath}" class="btn btn-primary">${drawerLabels.quote}</a>
+        <a href="https://wa.me/212694360941" target="_blank" rel="noopener" class="btn btn-outline">${drawerLabels.whatsapp}</a>
+      `;
+      if (headerLangSwitcher) {
+        const drawerLang = document.createElement('div');
+        drawerLang.className = 'drawer-lang-switcher';
+        drawerLang.setAttribute('aria-label', headerLangSwitcher.getAttribute('aria-label') || 'Language switcher');
+        headerLangSwitcher.querySelectorAll('a').forEach((langLink) => {
+          const clone = langLink.cloneNode(true);
+          drawerLang.append(clone);
+        });
+        drawerActions.append(drawerLang);
+      }
+      navLinks.append(drawerActions);
+    }
+
     const setMenuState = (open, restoreFocus = false) => {
       const shouldOpen = Boolean(open && mobileMenu.matches);
       navLinks.classList.toggle('open', shouldOpen);
@@ -94,12 +136,14 @@
       menuToggle.setAttribute('aria-label', shouldOpen ? menuLabels.close : menuLabels.open);
       header?.classList.toggle('menu-is-open', shouldOpen);
       document.body.classList.toggle('menu-open', shouldOpen);
+      backdrop.classList.toggle('is-active', shouldOpen);
       navLinks.inert = mobileMenu.matches && !shouldOpen;
       if (shouldOpen) navLinks.querySelector('a')?.focus();
       if (restoreFocus) menuToggle.focus();
     };
 
     menuToggle.addEventListener('click', () => setMenuState(!navLinks.classList.contains('open')));
+    backdrop.addEventListener('click', () => setMenuState(false));
 
     navLinks.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
@@ -130,7 +174,7 @@
     });
 
     document.addEventListener('click', (event) => {
-      if (navLinks.classList.contains('open') && !navLinks.contains(event.target) && !menuToggle.contains(event.target)) {
+      if (navLinks.classList.contains('open') && !navLinks.contains(event.target) && !menuToggle.contains(event.target) && !backdrop.contains(event.target)) {
         setMenuState(false);
       }
     });
@@ -166,11 +210,12 @@
     const serviceMap = {
       en: {
         website: 'Website Creation',
-        allinone: 'All-in-one Growth Pack',
+        allinone: 'All-in-one growth pack',
         seo: 'SEO Optimization',
         social: 'Social Media Management',
         ads: 'Meta Ads',
         branding: 'Branding & Design',
+        print: 'Print & Production',
         digital: 'Digital Marketing'
       },
       fr: {
@@ -180,6 +225,7 @@
         social: 'Gestion des réseaux sociaux',
         ads: 'Meta Ads',
         branding: 'Branding & design',
+        print: 'Impression & Supports Print',
         digital: 'Marketing digital'
       },
       ar: {
@@ -189,6 +235,7 @@
         social: 'إدارة السوشيال ميديا',
         ads: 'إعلانات ميتا',
         branding: 'الهوية البصرية',
+        print: 'خدمات الطباعة والمطبوعات',
         digital: 'التسويق الرقمي'
       }
     };
@@ -196,11 +243,12 @@
     const resolveService = (pack = '') => {
       const value = pack.toLowerCase();
       const map = serviceMap[language] || serviceMap.en;
-      if (/all[- ]?in[- ]?one|tout[- ]en[- ]un|شاملة|متكاملة|growth pack/i.test(value)) return map.allinone;
+      if (/all[- ]?in[- ]?one|tout[- ]en[- ]un|شاملة|متكاملة|growth pack|\+\s*smm\s*\+\s*seo/i.test(value)) return map.allinone;
       if (/website|site web|site|موقع|creation de site|création/i.test(value)) return map.website;
       if (/seo|référencement|تحسين|search/i.test(value)) return map.seo;
       if (/social|smm|réseaux|media|السوشيال|شبكات/i.test(value)) return map.social;
       if (/ads|meta|إعلانات/i.test(value)) return map.ads;
+      if (/print|impression|طباعة|مطبوع|packaging/i.test(value)) return map.print;
       if (/brand|branding|هوية/i.test(value)) return map.branding;
       return map.digital;
     };
@@ -213,30 +261,69 @@
     };
 
     const selectedService = new URLSearchParams(window.location.search).get('service');
+    const selectedType = new URLSearchParams(window.location.search).get('type');
 
-    if (selectedPack || selectedService) {
+    if (selectedPack || selectedService || selectedType) {
       const packInput = document.createElement('input');
       packInput.type = 'hidden';
       packInput.name = 'requested_package';
-      packInput.value = selectedPack;
+      packInput.value = selectedPack || selectedType || selectedService;
       form.prepend(packInput);
 
       if (serviceSelect && !serviceSelect.value) {
-        const exactOption = [...serviceSelect.options].find((option) => option.value === selectedService || option.textContent === selectedService);
-        const suggestedService = exactOption?.value || resolveServiceByKey(selectedService) || resolveService(selectedPack);
-        if (suggestedService) serviceSelect.value = suggestedService;
+        const svcNorm = (selectedService || '').trim().toLowerCase();
+        const typeNorm = (selectedType || '').trim().toLowerCase();
+        const exactOption = [...serviceSelect.options].find((option) => {
+          const val = option.value.trim().toLowerCase();
+          const txt = option.textContent.trim().toLowerCase();
+          return (svcNorm && (val === svcNorm || txt === svcNorm)) ||
+            (typeNorm && (val === typeNorm || txt.includes(typeNorm)));
+        });
+        const suggestedService = exactOption?.value || resolveServiceByKey(selectedService) || resolveService(selectedPack || selectedType || selectedService);
+        if (suggestedService) {
+          const matchedOption = [...serviceSelect.options].find((o) => o.value.toLowerCase() === suggestedService.toLowerCase());
+          if (matchedOption) serviceSelect.value = matchedOption.value;
+        }
       }
 
-      const packLabels = {
-        en: `Selected package: ${selectedPack}`,
-        fr: `Pack sélectionné : ${selectedPack}`,
-        ar: `الباقة المختارة: ${selectedPack}`
-      };
-      const packNotice = document.createElement('p');
-      packNotice.className = 'selected-pack-note';
-      packNotice.textContent = packLabels[language] || packLabels.en;
-      form.prepend(packNotice);
+      const noteText = selectedPack || selectedType;
+      if (noteText) {
+        const packLabels = {
+          en: `Selected: ${noteText}`,
+          fr: `Sélection : ${noteText}`,
+          ar: `المحدد: ${noteText}`
+        };
+        const packNotice = document.createElement('p');
+        packNotice.className = 'selected-pack-note';
+        packNotice.textContent = packLabels[language] || packLabels.en;
+        form.prepend(packNotice);
+      }
     }
+
+    const setFieldError = (input, message) => {
+      const field = input.closest('.field');
+      if (!field) return;
+      field.classList.add('is-invalid');
+      let err = field.querySelector('.field-error');
+      if (!err) {
+        err = document.createElement('span');
+        err.className = 'field-error';
+        field.append(err);
+      }
+      err.textContent = message;
+    };
+
+    const clearFieldError = (input) => {
+      const field = input.closest('.field');
+      if (!field) return;
+      field.classList.remove('is-invalid');
+      field.querySelector('.field-error')?.remove();
+    };
+
+    form.querySelectorAll('input, select, textarea').forEach((input) => {
+      input.addEventListener('input', () => clearFieldError(input));
+      input.addEventListener('change', () => clearFieldError(input));
+    });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -244,6 +331,11 @@
         en: 'The form cannot be tested from a local HTML file. Run “npm run dev” and open the HTTP address shown in the terminal.',
         fr: 'Le formulaire ne peut pas être testé depuis un fichier HTML local. Lancez « npm run dev » puis ouvrez l’adresse HTTP affichée dans le terminal.',
         ar: 'لا يمكن اختبار النموذج من ملف HTML محلي. شغّل « npm run dev » ثم افتح عنوان HTTP الظاهر في الطرفية.'
+      };
+      const offlineMessages = {
+        en: 'You appear to be offline. Please check your internet connection or message us on WhatsApp.',
+        fr: 'Vous semblez hors ligne. Vérifiez votre connexion Internet ou contactez-nous sur WhatsApp.',
+        ar: 'يبدو أنك غير متصل بالإنترنت. يرجى التحقق من الاتصال أو مراسلتنا عبر واتساب.'
       };
       const errorMessages = {
         en: 'Your message could not be sent. Please try again or contact us on WhatsApp.',
@@ -268,21 +360,108 @@
         return;
       }
 
+      if (navigator.onLine === false) {
+        showError(offlineMessages[language] || offlineMessages.en);
+        return;
+      }
+
+      const nameInput = form.querySelector('input[name="name"]');
+      if (nameInput && nameInput.value.trim().length < 2) {
+        const nameErrors = {
+          en: 'Please enter your name (at least 2 characters).',
+          fr: 'Veuillez saisir votre nom (au moins 2 caractères).',
+          ar: 'يرجى إدخال اسمك (حرفين على الأقل).'
+        };
+        const msg = nameErrors[language] || nameErrors.en;
+        setFieldError(nameInput, msg);
+        showError(msg);
+        nameInput.focus();
+        return;
+      }
+
+      const emailInput = form.querySelector('input[type="email"]');
+      if (emailInput && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+        const emailErrors = {
+          en: 'Please enter a valid email address.',
+          fr: 'Veuillez saisir une adresse email valide.',
+          ar: 'يرجى إدخال بريد إلكتروني صالح.'
+        };
+        const msg = emailErrors[language] || emailErrors.en;
+        setFieldError(emailInput, msg);
+        showError(msg);
+        emailInput.focus();
+        return;
+      }
+
+      const phoneInput = form.querySelector('input[type="tel"]');
+      if (phoneInput) {
+        const rawPhone = phoneInput.value.replace(/[\s\-\(\)\.]/g, '');
+        const moroccoRegex = /^(?:(?:\+?212)|0)[5-7]\d{8}$/;
+        if (!moroccoRegex.test(rawPhone)) {
+          const phoneErrors = {
+            en: 'Please enter a valid Moroccan phone number (e.g. 06 12 34 56 78 or +212 612 345 678).',
+            fr: 'Veuillez saisir un numéro de téléphone marocain valide (ex. 06 12 34 56 78 ou +212 612 345 678).',
+            ar: 'يرجى إدخال رقم هاتف مغربي صالح (مثال: 0612345678 أو 212612345678+).'
+          };
+          const msg = phoneErrors[language] || phoneErrors.en;
+          setFieldError(phoneInput, msg);
+          showError(msg);
+          phoneInput.focus();
+          return;
+        }
+        clearFieldError(phoneInput);
+      }
+
+      if (serviceSelect && !serviceSelect.value) {
+        const svcErrors = {
+          en: 'Please select a service or package.',
+          fr: 'Veuillez sélectionner un service ou un pack.',
+          ar: 'يرجى اختيار الخدمة أو الباقة المطلوبة.'
+        };
+        const msg = svcErrors[language] || svcErrors.en;
+        setFieldError(serviceSelect, msg);
+        showError(msg);
+        serviceSelect.focus();
+        return;
+      }
+
+      const msgInput = form.querySelector('textarea[name="message"]');
+      if (msgInput && msgInput.value.trim().length < 8) {
+        const msgErrors = {
+          en: 'Please add a short description of your project (at least 8 characters).',
+          fr: 'Veuillez décrire brièvement votre projet (au moins 8 caractères).',
+          ar: 'يرجى كتابة نبذة قصيرة عن مشروعك (8 أحرف على الأقل).'
+        };
+        const msg = msgErrors[language] || msgErrors.en;
+        setFieldError(msgInput, msg);
+        showError(msg);
+        msgInput.focus();
+        return;
+      }
+
       if (submitButton) {
         submitButton.disabled = true;
         submitButton.setAttribute('aria-busy', 'true');
         submitButton.textContent = submittingLabels[language] || submittingLabels.en;
       }
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
       try {
-        await fetch(form.action, {
+        const useCors = form.dataset.cors === 'true';
+        const response = await fetch(form.action, {
           method: 'POST',
           body: new FormData(form),
-          mode: 'no-cors',
-          redirect: 'follow'
+          mode: useCors ? 'cors' : 'no-cors',
+          redirect: 'follow',
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
+        if (useCors && !response.ok) throw new Error(`HTTP ${response.status}`);
         window.location.href = form.dataset.success || 'thank-you.html';
       } catch (error) {
+        clearTimeout(timeoutId);
         showError(errorMessages[language] || errorMessages.en);
         if (submitButton) {
           submitButton.disabled = false;
@@ -291,6 +470,31 @@
         }
       }
     });
+
+    const whatsappQuoteBtn = form.querySelector('[data-whatsapp-quote]');
+    if (whatsappQuoteBtn) {
+      const budgetSelect = form.querySelector('select[name="budget"]');
+      const updateWhatsappHref = () => {
+        const name = form.querySelector('input[name="name"]')?.value.trim() || '';
+        const service = serviceSelect?.value || selectedPack || selectedType || '';
+        const budget = budgetSelect?.value || '';
+        const msg = form.querySelector('textarea[name="message"]')?.value.trim() || '';
+        const greetings = {
+          en: 'Hello Agence Web4U, I would like a custom quote.',
+          fr: 'Bonjour Agence Web4U, je souhaite obtenir un devis sur mesure.',
+          ar: 'مرحباً وكالة ويب فور يو، أود الحصول على عرض سعر مخصص.'
+        };
+        const parts = [greetings[language] || greetings.en];
+        if (name) parts.push(`Name: ${name}`);
+        if (service) parts.push(`Service: ${service}`);
+        if (budget) parts.push(`Budget: ${budget}`);
+        if (msg) parts.push(`Details: ${msg}`);
+        whatsappQuoteBtn.href = `https://wa.me/212694360941?text=${encodeURIComponent(parts.join('\n'))}`;
+      };
+      updateWhatsappHref();
+      form.addEventListener('input', updateWhatsappHref);
+      form.addEventListener('change', updateWhatsappHref);
+    }
 
     window.addEventListener('pageshow', () => {
       if (!submitButton) return;
@@ -379,6 +583,98 @@
         button.style.setProperty('--magnetic-x', '0px');
         button.style.setProperty('--magnetic-y', '0px');
       });
+    });
+  }
+
+  const filterButtons = document.querySelectorAll('.portfolio-filters [data-filter]');
+  const filterCards = document.querySelectorAll('.portfolio-filter-grid [data-category]');
+  if (filterButtons.length && filterCards.length) {
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.filter;
+        filterButtons.forEach((item) => {
+          const active = item === btn;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        filterCards.forEach((card) => {
+          const categories = (card.dataset.category || '').split(/\s+/);
+          const visible = target === 'all' || categories.includes(target);
+          card.classList.toggle('is-hidden', !visible);
+        });
+      });
+    });
+  }
+
+  const caseModal = document.querySelector('.case-modal');
+  const modalTriggers = document.querySelectorAll('[data-case-modal]');
+  if (caseModal && modalTriggers.length) {
+    const closeBtn = caseModal.querySelector('.case-modal-close');
+    const backdropEl = caseModal.querySelector('.case-modal-backdrop');
+    const titleEl = caseModal.querySelector('[data-modal-title]');
+    const badgeEl = caseModal.querySelector('[data-modal-sector]');
+    const cityEl = caseModal.querySelector('[data-modal-city]');
+    const previewWrap = caseModal.querySelector('[data-modal-preview]');
+    const previewImg = caseModal.querySelector('[data-modal-img]');
+    const summaryEl = caseModal.querySelector('[data-modal-summary]');
+    const listEl = caseModal.querySelector('[data-modal-deliverables]');
+    const visitLink = caseModal.querySelector('[data-modal-visit]');
+    const quoteLink = caseModal.querySelector('[data-modal-quote]');
+    let lastTrigger = null;
+
+    const closeCaseModal = () => {
+      caseModal.classList.remove('is-open');
+      caseModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      lastTrigger?.focus();
+    };
+
+    modalTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        lastTrigger = trigger;
+        if (titleEl) titleEl.textContent = trigger.dataset.title || '';
+        if (badgeEl) badgeEl.textContent = trigger.dataset.sector || '';
+        if (cityEl) cityEl.textContent = trigger.dataset.city || '';
+        if (previewWrap && previewImg) {
+          if (trigger.dataset.img) {
+            previewImg.src = trigger.dataset.img;
+            previewImg.alt = trigger.dataset.title || '';
+            previewWrap.hidden = false;
+          } else {
+            previewWrap.hidden = true;
+          }
+        }
+        if (summaryEl) summaryEl.textContent = trigger.dataset.summary || '';
+        if (listEl) {
+          listEl.replaceChildren();
+          (trigger.dataset.deliverables || '').split('|').filter(Boolean).forEach((item) => {
+            const li = document.createElement('li');
+            li.textContent = item.trim();
+            listEl.append(li);
+          });
+        }
+        if (visitLink) {
+          if (trigger.dataset.url) {
+            visitLink.href = trigger.dataset.url;
+            visitLink.hidden = false;
+          } else {
+            visitLink.hidden = true;
+          }
+        }
+        if (quoteLink && trigger.dataset.quoteUrl) {
+          quoteLink.href = trigger.dataset.quoteUrl;
+        }
+        caseModal.classList.add('is-open');
+        caseModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeBtn?.focus();
+      });
+    });
+
+    closeBtn?.addEventListener('click', closeCaseModal);
+    backdropEl?.addEventListener('click', closeCaseModal);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && caseModal.classList.contains('is-open')) closeCaseModal();
     });
   }
 

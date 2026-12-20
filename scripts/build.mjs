@@ -26,6 +26,11 @@ const jsResult = await minify(js, { compress: true, mangle: true });
 await writeFile(join(root, 'assets/js/main.min.js'), jsResult.code);
 await writeFile(join(dist, 'assets/js/main.min.js'), jsResult.code);
 
+const themeInit = await readFile(join(root, 'assets/js/theme-init.js'), 'utf8');
+const themeInitResult = await minify(themeInit, { compress: true, mangle: true });
+await writeFile(join(root, 'assets/js/theme-init.min.js'), themeInitResult.code);
+await writeFile(join(dist, 'assets/js/theme-init.min.js'), themeInitResult.code);
+
 async function switchToMinified(dir) {
   const { readdir } = await import('node:fs/promises');
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -34,7 +39,8 @@ async function switchToMinified(dir) {
     else if (entry.name.endsWith('.html')) {
       const html = (await readFile(path, 'utf8'))
         .replace(/assets\/css\/style\.css/g, 'assets/css/style.min.css')
-        .replace(/assets\/js\/main\.js/g, 'assets/js/main.min.js');
+        .replace(/assets\/js\/main\.js/g, 'assets/js/main.min.js')
+        .replace(/assets\/js\/theme-init\.js/g, 'assets/js/theme-init.min.js');
       await writeFile(path, html);
     }
   }

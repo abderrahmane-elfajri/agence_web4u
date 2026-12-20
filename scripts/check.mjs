@@ -5,7 +5,7 @@ const root = process.cwd();
 const files = [];
 async function walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
-    if (['dist', 'node_modules', 'WORK'].includes(entry.name)) continue;
+    if (['dist', 'node_modules', 'WORK', '.publish-agence-web4u-20260802', '.vscode', '.git'].includes(entry.name)) continue;
     const path = join(dir, entry.name);
     if (entry.isDirectory()) await walk(path);
     else if (entry.name.endsWith('.html')) files.push(path);
@@ -61,6 +61,19 @@ for (const file of files) {
     if (!/\bwidth="\d+"/.test(attrs) || !/\bheight="\d+"/.test(attrs)) {
       errors.push(`${fileName} -> image missing width/height`);
     }
+  }
+
+  if (!fileName.endsWith('404.html') && !fileName.endsWith('thank-you.html')) {
+    if (!html.includes('<footer class="footer"')) errors.push(`${fileName} -> missing footer`);
+    if (!html.includes('class="whatsapp-float"')) errors.push(`${fileName} -> missing whatsapp-float`);
+  }
+
+  if (html.includes('abderrahmane-elfajri') || html.includes('localhost:')) {
+    errors.push(`${fileName} -> contains development or personal URL`);
+  }
+
+  if (/Version Francaise|النسخة العربية/i.test(html)) {
+    errors.push(`${fileName} -> contains placeholder badge text`);
   }
 }
 
