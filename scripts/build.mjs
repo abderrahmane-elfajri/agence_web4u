@@ -31,6 +31,11 @@ const themeInitResult = await minify(themeInit, { compress: true, mangle: true }
 await writeFile(join(root, 'assets/js/theme-init.min.js'), themeInitResult.code);
 await writeFile(join(dist, 'assets/js/theme-init.min.js'), themeInitResult.code);
 
+const clay3d = await readFile(join(root, 'assets/js/clay-3d.js'), 'utf8');
+const clay3dResult = await minify(clay3d, { compress: true, mangle: true });
+await writeFile(join(root, 'assets/js/clay-3d.min.js'), clay3dResult.code);
+await writeFile(join(dist, 'assets/js/clay-3d.min.js'), clay3dResult.code);
+
 async function switchToMinified(dir) {
   const { readdir } = await import('node:fs/promises');
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -40,7 +45,8 @@ async function switchToMinified(dir) {
       const html = (await readFile(path, 'utf8'))
         .replace(/assets\/css\/style\.css/g, 'assets/css/style.min.css')
         .replace(/assets\/js\/main\.js/g, 'assets/js/main.min.js')
-        .replace(/assets\/js\/theme-init\.js/g, 'assets/js/theme-init.min.js');
+        .replace(/assets\/js\/theme-init\.js/g, 'assets/js/theme-init.min.js')
+        .replace(/assets\/js\/clay-3d\.js/g, 'assets/js/clay-3d.min.js');
       await writeFile(path, html);
     }
   }

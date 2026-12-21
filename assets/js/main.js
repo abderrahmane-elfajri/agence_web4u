@@ -541,7 +541,7 @@
       });
     }, { passive: true });
 
-    const tiltTargets = document.querySelectorAll('.glass-card, .journal-card, .issue-card, .contact-form-card, .contact-info-card');
+    const tiltTargets = document.querySelectorAll('.glass-card, .journal-card, .issue-card');
     tiltTargets.forEach((card) => {
       card.classList.add('tilt-card');
       card.addEventListener('pointermove', (event) => {

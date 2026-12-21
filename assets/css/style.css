@@ -655,7 +655,7 @@ ul {
   height: 100%;
   max-width: none;
   aspect-ratio: auto;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center top;
 }
 
@@ -758,7 +758,7 @@ ul {
   content: "0" counter(process);
   position: absolute;
   top: 0.8rem;
-  left: 1rem;
+  inset-inline-start: 1rem;
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--color-gold-soft);
@@ -771,7 +771,7 @@ ul {
 .testimonial::after {
   content: "\201D";
   position: absolute;
-  right: 1rem;
+  inset-inline-end: 1rem;
   top: 0.3rem;
   font-size: 2.2rem;
   color: rgba(245, 179, 1, 0.6);
@@ -956,6 +956,11 @@ ul {
 
 [dir="rtl"] .list-check li {
   flex-direction: row-reverse;
+}
+
+[dir="rtl"] .whatsapp-float {
+  right: auto;
+  left: 16px;
 }
 
 [dir="rtl"] .floating-chip {
@@ -2060,6 +2065,18 @@ html[data-theme="light"] .whatsapp-float {
   background: var(--color-bg-alt);
 }
 
+.field select optgroup {
+  color: var(--color-muted);
+  background: var(--color-bg-alt);
+  font-weight: 700;
+}
+
+html[data-theme="light"] .field select option,
+html[data-theme="light"] .field select optgroup {
+  color: #0f172a;
+  background: #ffffff;
+}
+
 .form-note {
   color: var(--color-muted);
   font-size: 0.78rem;
@@ -2922,10 +2939,6 @@ html[data-theme="light"] .whatsapp-float {
   --tilt-glow: 1;
   border-color: rgba(232, 185, 79, 0.42);
   box-shadow: 0 28px 65px rgba(0, 0, 0, 0.42), 0 0 35px rgba(232, 185, 79, 0.08);
-}
-
-.tilt-card > * {
-  transform: translateZ(18px);
 }
 
 .tilt-card .card-media,
@@ -5523,6 +5536,188 @@ html[data-theme="light"] .whatsapp-quote-btn:hover {
     min-width: 22px;
     padding: 0.22rem 0.28rem;
     font-size: 0.62rem;
+  }
+}
+
+/* ==========================================================================
+   Unified Desktop/RTL Nav & Clay 3D Interactive Sculptural Objects
+   ========================================================================== */
+@media (min-width: 901px) {
+  .nav-wrap {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.85rem;
+    padding-inline: 0.85rem 0.55rem;
+  }
+
+  .home-page .hero {
+    min-height: min(740px, calc(100svh - var(--nav-height)));
+    padding: clamp(2.5rem, 5vh, 4.25rem) 0 clamp(2.5rem, 4.5vh, 3.75rem);
+  }
+
+  .home-page .hero h1 {
+    max-width: 13.5ch;
+    font-size: clamp(2.5rem, 4.1vw, 4.45rem);
+    line-height: 1.03;
+    letter-spacing: -0.045em;
+  }
+
+  [dir="rtl"] .home-page .hero h1 {
+    max-width: 14.5ch;
+    line-height: 1.14;
+    letter-spacing: 0;
+  }
+
+  .trust-strip {
+    margin: 0 auto 1.5rem;
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 901px) {
+  .nav-wrap {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  .nav-links {
+    gap: 0.15rem;
+  }
+
+  .nav-links a {
+    padding: 0.45rem 0.55rem;
+    font-size: 0.74rem;
+  }
+
+  .nav-cta {
+    padding-inline: 0.9rem;
+    font-size: 0.74rem;
+    min-height: 40px;
+  }
+}
+
+/* Page Hero Split Grid + Interactive 3D Clay Stages */
+.page-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(15rem, 0.85fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.page-hero-grid > div:first-child {
+  min-width: 0;
+}
+
+.clay-3d-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.clay-3d-stage.is-grabbing {
+  cursor: grabbing;
+}
+
+.clay-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.clay-3d-hero {
+  position: absolute;
+  top: -3.1rem;
+  inset-inline-end: -1.5rem;
+  width: clamp(12.5rem, 21vw, 17.5rem);
+  aspect-ratio: 1;
+  z-index: 6;
+  pointer-events: auto;
+  filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.32));
+}
+
+@media (min-width: 901px) {
+  .home-page .hero-media .hero-card {
+    width: 92%;
+    margin-top: 1.35rem;
+  }
+}
+
+.clay-3d-aside {
+  width: clamp(11rem, 17vw, 14.5rem);
+  aspect-ratio: 1;
+  margin-top: 1.75rem;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.25));
+}
+
+.clay-3d-page {
+  justify-self: end;
+  width: clamp(14rem, 25vw, 20.5rem);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.28));
+}
+
+[dir="rtl"] .clay-3d-page {
+  justify-self: start;
+}
+
+.editorial-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: 2rem;
+}
+
+.editorial-cta > .editorial-cta-copy {
+  display: block;
+}
+
+.editorial-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.clay-3d-corner {
+  position: relative;
+  z-index: 1;
+  width: clamp(10.5rem, 16vw, 14rem);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.26));
+}
+
+@media (max-width: 900px) {
+  .page-hero-grid,
+  .editorial-cta {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .clay-3d-page,
+  .clay-3d-corner {
+    justify-self: center;
+    width: clamp(11rem, 48vw, 14.5rem);
+  }
+
+  .clay-3d-aside {
+    margin-inline: auto;
+    width: 11.5rem;
+    margin-top: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .clay-3d-hero {
+    top: -1.65rem;
+    inset-inline-end: -0.25rem;
+    width: 8.75rem;
+  }
+
+  .clay-3d-page,
+  .clay-3d-corner {
+    width: 11.5rem;
   }
 }
 
