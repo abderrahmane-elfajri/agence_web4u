@@ -5036,10 +5036,11 @@ html[data-theme="light"] .clay-service-info p {
   transition: border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
 }
 
-.services-quick-nav a:hover {
+.services-quick-nav a:hover,
+.services-quick-nav a.is-active {
   border-color: var(--color-gold);
   color: var(--color-gold-soft);
-  background: rgba(242, 193, 79, 0.09);
+  background: rgba(242, 193, 79, 0.12);
 }
 
 html[data-theme="light"] .services-quick-nav a {
@@ -5048,10 +5049,27 @@ html[data-theme="light"] .services-quick-nav a {
   color: #334155;
 }
 
-html[data-theme="light"] .services-quick-nav a:hover {
+html[data-theme="light"] .services-quick-nav a:hover,
+html[data-theme="light"] .services-quick-nav a.is-active {
   border-color: #9a6d08;
   color: #855b00;
-  background: rgba(154, 109, 8, 0.08);
+  background: rgba(154, 109, 8, 0.12);
+}
+
+.btn.is-copied {
+  border-color: #4ade80;
+  color: #4ade80;
+}
+
+html[data-theme="light"] .btn.is-copied {
+  border-color: #15803d;
+  color: #15803d;
+}
+
+.home-faq-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
 }
 
 .cities-grid {

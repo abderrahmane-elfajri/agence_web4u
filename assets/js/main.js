@@ -13,9 +13,9 @@
       const storedTheme = localStorage.getItem(themeKey);
       if (storedTheme === 'light' || storedTheme === 'dark') return storedTheme;
     } catch {
-      return 'light';
+      return 'dark';
     }
-    return 'light';
+    return 'dark';
   };
 
   const applyTheme = (theme) => {
@@ -676,6 +676,41 @@
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && caseModal.classList.contains('is-open')) closeCaseModal();
     });
+  }
+
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    const original = btn.textContent;
+    const copiedMap = { en: 'Copied ✓', fr: 'Copié ✓', ar: 'تم النسخ ✓' };
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copyEmail || 'agenceweb4u@gmail.com';
+      try {
+        await navigator.clipboard.writeText(value);
+        btn.textContent = copiedMap[language] || copiedMap.en;
+        btn.classList.add('is-copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('is-copied');
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${value}`;
+      }
+    });
+  });
+
+  const quickLinks = [...document.querySelectorAll('.services-quick-nav a[href^="#"]')];
+  if (quickLinks.length && 'IntersectionObserver' in window) {
+    const sections = quickLinks
+      .map((a) => ({ link: a, target: document.querySelector(a.getAttribute('href')) }))
+      .filter((item) => item.target);
+    if (sections.length) {
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          sections.forEach((s) => s.link.classList.toggle('is-active', s.target === entry.target));
+        });
+      }, { rootMargin: '-25% 0px -60% 0px' });
+      sections.forEach((s) => navObserver.observe(s.target));
+    }
   }
 
 })();

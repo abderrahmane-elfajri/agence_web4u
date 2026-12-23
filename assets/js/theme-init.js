@@ -1,6 +1,6 @@
 (function () {
   var key = 'agence-web4u-theme';
-  var theme = 'light';
+  var theme = 'dark';
   try {
     var saved = localStorage.getItem(key);
     if (saved === 'dark' || saved === 'light') theme = saved;
