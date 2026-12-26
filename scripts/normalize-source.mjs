@@ -37,7 +37,7 @@ const footers = {
         <h3>Contact</h3>
         <ul>
           <li><a href="tel:+212694360941">+212 694-360941</a></li>
-          <li><a href="mailto:agenceweb4u@gmail.com">agenceweb4u@gmail.com</a></li>
+          <li><a href="mailto:contact@agenceweb4u.com">contact@agenceweb4u.com</a></li>
           <li><a href="https://agenceweb4u.com">agenceweb4u.com</a></li>
           <li>Morocco</li>
         </ul>
@@ -66,7 +66,7 @@ const footers = {
         <h3>Contact</h3>
         <ul>
           <li><a href="tel:+212694360941">+212 694-360941</a></li>
-          <li><a href="mailto:agenceweb4u@gmail.com">agenceweb4u@gmail.com</a></li>
+          <li><a href="mailto:contact@agenceweb4u.com">contact@agenceweb4u.com</a></li>
           <li><a href="https://agenceweb4u.com">agenceweb4u.com</a></li>
           <li>Maroc</li>
         </ul>
@@ -95,7 +95,7 @@ const footers = {
         <h3>التواصل</h3>
         <ul>
           <li><a href="tel:+212694360941">+212 694-360941</a></li>
-          <li><a href="mailto:agenceweb4u@gmail.com">agenceweb4u@gmail.com</a></li>
+          <li><a href="mailto:contact@agenceweb4u.com">contact@agenceweb4u.com</a></li>
           <li><a href="https://agenceweb4u.com">agenceweb4u.com</a></li>
           <li>المغرب</li>
         </ul>

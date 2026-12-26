@@ -690,7 +690,7 @@
     const original = btn.textContent;
     const copiedMap = { en: 'Copied ✓', fr: 'Copié ✓', ar: 'تم النسخ ✓' };
     btn.addEventListener('click', async () => {
-      const value = btn.dataset.copyEmail || 'agenceweb4u@gmail.com';
+      const value = btn.dataset.copyEmail || 'contact@agenceweb4u.com';
       try {
         await navigator.clipboard.writeText(value);
         btn.textContent = copiedMap[language] || copiedMap.en;
