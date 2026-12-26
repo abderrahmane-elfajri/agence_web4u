@@ -1,93 +1,130 @@
 (function () {
-  const themeKey = 'agence-web4u-theme';
   const root = document.documentElement;
-  const language = (root.lang || 'en').toLowerCase().split('-')[0];
-  const themeLabels = {
-    en: { light: 'Switch to white mode', dark: 'Switch to dark mode' },
-    fr: { light: 'Passer en mode clair', dark: 'Passer en mode sombre' },
-    ar: { light: 'التبديل إلى الوضع الفاتح', dark: 'التبديل إلى الوضع الداكن' }
-  };
+  const language = (root.lang || 'fr').toLowerCase().split('-')[0];
+  const isRtl = root.dir === 'rtl' || language === 'ar';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouchDevice = window.matchMedia('(hover: none)').matches;
 
-  const readTheme = () => {
-    try {
-      const storedTheme = localStorage.getItem(themeKey);
-      if (storedTheme === 'light' || storedTheme === 'dark') return storedTheme;
-    } catch {
-      return 'dark';
-    }
-    return 'dark';
-  };
-
-  const applyTheme = (theme) => {
-    root.dataset.theme = theme;
-    root.style.colorScheme = theme;
-    try {
-      localStorage.setItem(themeKey, theme);
-    } catch {
-      /* ignore storage errors */
-    }
-  };
-
-  const getThemeLabels = () => themeLabels[language] || themeLabels.en;
-
-  applyTheme(readTheme());
+  root.removeAttribute('data-theme');
+  root.style.colorScheme = 'dark';
 
   const header = document.querySelector('.site-header');
   const menuToggle = document.querySelector('.menu-toggle');
   const navLinks = document.querySelector('.nav-links');
-  const navExtra = document.querySelector('.nav-extra');
-  const navCta = navExtra?.querySelector('.nav-cta');
+  const stickyCta = document.querySelector('.sticky-cta');
+  const mainEl = document.getElementById('main-content');
 
-  if (navExtra) {
-    const themeButton = document.createElement('button');
-    themeButton.type = 'button';
-    themeButton.className = 'theme-toggle';
+  // Top 3px scroll-progress bar (P2) & Back-to-Top button (UX fix)
+  let progressBar = null;
+  if (header && !reduceMotion) {
+    progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    document.body.prepend(progressBar);
+  }
 
-    const updateThemeButton = () => {
-      const labels = getThemeLabels();
-      const isLight = root.dataset.theme === 'light';
-      themeButton.innerHTML = isLight
-        ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A8.5 8.5 0 0 1 11.2 3a9 9 0 1 0 9.8 9.8Z"/></svg>'
-        : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.9a1 1 0 0 1 1 1V5a1 1 0 1 1-2 0V2.9a1 1 0 0 1 1-1Zm0 15.1a4 4 0 1 1 0-8 4 4 0 0 1 0 8ZM4.2 4.2a1 1 0 0 1 1.4 0l1.5 1.5A1 1 0 1 1 5.7 7.1L4.2 5.6a1 1 0 0 1 0-1.4Zm14.7 14.7a1 1 0 0 1 1.4 0l1.5 1.5a1 1 0 1 1-1.4 1.4l-1.5-1.5a1 1 0 0 1 0-1.4ZM1.9 12a1 1 0 0 1 1-1H5a1 1 0 1 1 0 2H2.9a1 1 0 0 1-1-1Zm15.1 0a1 1 0 0 1 1-1H20a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1Zm-11.8 8.5a1 1 0 0 1 0-1.4l1.5-1.5a1 1 0 1 1 1.4 1.4L7.1 20a1 1 0 0 1-1.4 0Zm14.7-14.7a1 1 0 0 1 0-1.4l1.5-1.5a1 1 0 1 1 1.4 1.4l-1.5 1.5a1 1 0 0 1-1.4 0Z"/></svg>';
-      themeButton.setAttribute('aria-label', isLight ? labels.dark : labels.light);
-      themeButton.setAttribute('title', isLight ? labels.dark : labels.light);
-      themeButton.setAttribute('aria-pressed', String(isLight));
+  let backToTop = document.querySelector('.back-to-top');
+  if (!backToTop && document.querySelector('footer.footer')) {
+    const topLabels = {
+      fr: 'Haut de page',
+      en: 'Back to top',
+      ar: 'العودة إلى الأعلى'
+    };
+    backToTop = document.createElement('button');
+    backToTop.type = 'button';
+    backToTop.className = 'back-to-top';
+    backToTop.setAttribute('aria-label', topLabels[language] || topLabels.fr);
+    backToTop.setAttribute('title', topLabels[language] || topLabels.fr);
+    backToTop.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>';
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    document.body.append(backToTop);
+  }
+
+  // Header scroll state, scroll-progress width (scaleX), and Back-to-Top visibility
+  let rafScroll = 0;
+  const syncScrollUI = () => {
+    rafScroll = 0;
+    const y = window.scrollY;
+    header?.classList.toggle('scrolled', y > 24);
+    backToTop?.classList.toggle('is-visible', y > 450);
+
+    if (progressBar) {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, y / scrollable)) : 0;
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+  };
+
+  syncScrollUI();
+  window.addEventListener('scroll', () => {
+    if (!rafScroll) rafScroll = requestAnimationFrame(syncScrollUI);
+  }, { passive: true });
+  window.addEventListener('resize', syncScrollUI, { passive: true });
+
+  // Mobile Sticky Bar (P0): Visible on mobile on every content page;
+  // hides cleanly while contact form is on screen or soft keyboard / input is active.
+  if (stickyCta) {
+    let formVisible = false;
+    let inputFocused = false;
+    let keyboardOpen = false;
+    const initialViewportHeight = window.innerHeight;
+
+    const updateStickyVisibility = () => {
+      const shouldHide = formVisible || inputFocused || keyboardOpen;
+      stickyCta.classList.toggle('is-hidden', shouldHide);
+      stickyCta.setAttribute('aria-hidden', String(shouldHide));
     };
 
-    themeButton.addEventListener('click', () => {
-      const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
-      applyTheme(nextTheme);
-      updateThemeButton();
+    const formContainer = document.querySelector('.contact-form-card, form[data-async-form]');
+    if (formContainer && 'IntersectionObserver' in window) {
+      const formObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          formVisible = entry.isIntersecting;
+          updateStickyVisibility();
+        });
+      }, { threshold: 0.12 });
+      formObserver.observe(formContainer);
+    }
+
+    const isFormControl = (el) => Boolean(el && el.matches('input:not([type="hidden"]), select, textarea'));
+    document.addEventListener('focusin', (event) => {
+      if (isFormControl(event.target)) {
+        inputFocused = true;
+        updateStickyVisibility();
+      }
+    });
+    document.addEventListener('focusout', () => {
+      setTimeout(() => {
+        inputFocused = isFormControl(document.activeElement);
+        updateStickyVisibility();
+      }, 90);
     });
 
-    updateThemeButton();
-    if (navCta) navExtra.insertBefore(themeButton, navCta);
-    else navExtra.append(themeButton);
+    if (window.visualViewport) {
+      const onViewportResize = () => {
+        const diff = initialViewportHeight - window.visualViewport.height;
+        keyboardOpen = diff > 140;
+        updateStickyVisibility();
+      };
+      window.visualViewport.addEventListener('resize', onViewportResize);
+    }
+
+    updateStickyVisibility();
   }
 
-  const stickyCta = document.querySelector('.sticky-cta');
-  if (header || stickyCta) {
-    const threshold = document.body.classList.contains('home-page') ? 320 : 120;
-    const onScroll = () => {
-      const y = window.scrollY;
-      header?.classList.toggle('scrolled', y > 24);
-      stickyCta?.classList.toggle('is-visible', y > threshold);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
+  // Mobile Full-Screen Menu
   if (menuToggle && navLinks) {
     if (!navLinks.id) navLinks.id = 'primary-navigation';
     menuToggle.setAttribute('aria-controls', navLinks.id);
     const mobileMenu = window.matchMedia('(max-width: 900px)');
-    const language = document.documentElement.lang;
-    const labels = {
-      en: { open: 'Open navigation', close: 'Close navigation' },
+    const menuLabelMap = {
       fr: { open: 'Ouvrir la navigation', close: 'Fermer la navigation' },
+      en: { open: 'Open navigation', close: 'Close navigation' },
       ar: { open: 'فتح القائمة', close: 'إغلاق القائمة' }
     };
-    const menuLabels = labels[language] || labels.en;
+    const menuLabels = menuLabelMap[language] || menuLabelMap.fr;
     const focusableSelector = 'a[href], button:not([disabled])';
 
     let backdrop = document.querySelector('.menu-backdrop');
@@ -98,12 +135,11 @@
     }
 
     const drawerActionLabels = {
-      en: { quote: 'Get a Free Quote', whatsapp: 'Contact on WhatsApp' },
-      fr: { quote: 'Obtenir un devis gratuit', whatsapp: 'Contacter sur WhatsApp' },
-      ar: { quote: 'احصل على عرض سعر', whatsapp: 'تواصل عبر واتساب' }
+      fr: { quote: 'Devis gratuit', whatsapp: 'WhatsApp direct' },
+      en: { quote: 'Free Quote', whatsapp: 'WhatsApp Chat' },
+      ar: { quote: 'عرض سعر مجاني', whatsapp: 'تواصل عبر واتساب' }
     };
-    const drawerLabels = drawerActionLabels[language] || drawerActionLabels.en;
-
+    const drawerLabels = drawerActionLabels[language] || drawerActionLabels.fr;
     const contactPath = window.location.pathname.includes('/insights/') ? '../contact.html' : 'contact.html';
     const headerLangSwitcher = document.querySelector('.lang-switcher');
 
@@ -112,16 +148,15 @@
       drawerActions = document.createElement('div');
       drawerActions.className = 'nav-drawer-actions';
       drawerActions.innerHTML = `
+        <a href="https://wa.me/212694360941?text=Bonjour%20Web4U%2C%20je%20veux%20une%20maquette%20gratuite%20pour%20mon%20entreprise." target="_blank" rel="noopener" class="btn btn-outline">${drawerLabels.whatsapp}</a>
         <a href="${contactPath}" class="btn btn-primary">${drawerLabels.quote}</a>
-        <a href="https://wa.me/212694360941" target="_blank" rel="noopener" class="btn btn-outline">${drawerLabels.whatsapp}</a>
       `;
       if (headerLangSwitcher) {
         const drawerLang = document.createElement('div');
         drawerLang.className = 'drawer-lang-switcher';
         drawerLang.setAttribute('aria-label', headerLangSwitcher.getAttribute('aria-label') || 'Language switcher');
         headerLangSwitcher.querySelectorAll('a').forEach((langLink) => {
-          const clone = langLink.cloneNode(true);
-          drawerLang.append(clone);
+          drawerLang.append(langLink.cloneNode(true));
         });
         drawerActions.append(drawerLang);
       }
@@ -144,11 +179,8 @@
 
     menuToggle.addEventListener('click', () => setMenuState(!navLinks.classList.contains('open')));
     backdrop.addEventListener('click', () => setMenuState(false));
-
     navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        setMenuState(false);
-      });
+      link.addEventListener('click', () => setMenuState(false));
     });
 
     document.addEventListener('keydown', (event) => {
@@ -183,6 +215,7 @@
     setMenuState(false);
   }
 
+  // Active Navigation Highlight
   const path = window.location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.nav-links a').forEach((link) => {
     const linkPath = new URL(link.href, window.location.href).pathname.split('/').pop() || 'index.html';
@@ -195,16 +228,254 @@
     }
   });
 
+  // Single Uniform Scroll Reveal across EVERY section on EVERY page (P0)
+  // Pattern: fade + translateY(24px), 600ms ease-out, runs once only, never hides Hero.
+  if (!reduceMotion) {
+    root.classList.add('motion-ready');
+
+    const revealCandidates = [
+      ...document.querySelectorAll('main > section:not(.hero):not(.page-hero):not(.blog-hero) .container, main article .container.article-shell.section')
+    ];
+
+    if (revealCandidates.length) {
+      revealCandidates.forEach((el) => el.setAttribute('data-reveal', 'up'));
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
+
+        revealCandidates.forEach((el) => revealObserver.observe(el));
+
+        // Ensure nothing above/inside viewport on load or scrolled past stays hidden
+        const ensureVisible = () => {
+          const triggerBottom = window.innerHeight + 40;
+          revealCandidates.forEach((el) => {
+            if (el.classList.contains('is-revealed')) return;
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= triggerBottom) {
+              el.classList.add('is-revealed');
+              revealObserver.unobserve(el);
+            }
+          });
+        };
+        requestAnimationFrame(ensureVisible);
+        window.addEventListener('scroll', ensureVisible, { passive: true });
+        setTimeout(() => {
+          revealCandidates.forEach((el) => {
+            if (el.getBoundingClientRect().top <= window.innerHeight * 1.4) {
+              el.classList.add('is-revealed');
+            }
+          });
+        }, 700);
+      } else {
+        revealCandidates.forEach((el) => el.classList.add('is-revealed'));
+      }
+    }
+  }
+
+  // Client Proof Marquee: pause cleanly on tap / touch as well as hover/focus
+  document.querySelectorAll('.proof-marquee').forEach((marquee) => {
+    marquee.addEventListener('click', () => {
+      if (isTouchDevice) marquee.classList.toggle('is-paused');
+    });
+    marquee.addEventListener('touchstart', () => {
+      marquee.classList.add('is-paused');
+    }, { passive: true });
+    marquee.addEventListener('touchend', () => {
+      setTimeout(() => marquee.classList.remove('is-paused'), 1200);
+    }, { passive: true });
+  });
+
+  // Count-Up Real Facts Only (7-12 jours · 3 langues · 24h), 800ms once when visible
+  const countUpEls = document.querySelectorAll('[data-countup]');
+  if (countUpEls.length && !reduceMotion && 'IntersectionObserver' in window) {
+    const animateCount = (el) => {
+      const mode = el.dataset.countup;
+      const suffix = el.dataset.suffix || '';
+      const duration = 800;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const elapsed = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - elapsed, 3);
+
+        if (mode === 'range') {
+          const fromTarget = Number.parseInt(el.dataset.from || '7', 10);
+          const toTarget = Number.parseInt(el.dataset.to || '12', 10);
+          const v1 = Math.max(1, Math.round(eased * fromTarget));
+          const v2 = Math.max(v1, Math.round(eased * toTarget));
+          el.textContent = `${v1}–${v2}${suffix}`;
+        } else {
+          const target = Number.parseInt(el.dataset.target || '0', 10);
+          const val = Math.max(1, Math.round(eased * target));
+          el.textContent = `${val}${suffix}`;
+        }
+
+        if (elapsed < 1) {
+          requestAnimationFrame(step);
+        } else if (el.dataset.finalText) {
+          el.textContent = el.dataset.finalText;
+        }
+      };
+
+      requestAnimationFrame(step);
+    };
+
+    const countObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    countUpEls.forEach((el) => {
+      el.dataset.finalText = el.textContent.trim();
+      countObserver.observe(el);
+    });
+  }
+
+  // Interactive Before / After Drag Slider (Mouse, Touch & Keyboard Arrows)
+  document.querySelectorAll('.ba-slider').forEach((slider) => {
+    const handle = slider.querySelector('.ba-handle');
+    if (!handle) return;
+
+    const setPosition = (pct) => {
+      const clamped = Math.max(6, Math.min(94, pct));
+      slider.style.setProperty('--pos', `${clamped}%`);
+      handle.setAttribute('aria-valuenow', String(Math.round(clamped)));
+    };
+
+    const updateFromClientX = (clientX) => {
+      const rect = slider.getBoundingClientRect();
+      if (!rect.width) return;
+      const ratio = isRtl
+        ? (rect.right - clientX) / rect.width
+        : (clientX - rect.left) / rect.width;
+      setPosition(ratio * 100);
+    };
+
+    let dragging = false;
+    slider.addEventListener('pointerdown', (event) => {
+      dragging = true;
+      handle.focus({ preventScroll: true });
+      slider.setPointerCapture?.(event.pointerId);
+      updateFromClientX(event.clientX);
+    });
+
+    slider.addEventListener('pointermove', (event) => {
+      if (dragging) updateFromClientX(event.clientX);
+    });
+
+    const stopDrag = (event) => {
+      if (dragging) {
+        dragging = false;
+        slider.releasePointerCapture?.(event.pointerId);
+      }
+    };
+    slider.addEventListener('pointerup', stopDrag);
+    slider.addEventListener('pointercancel', stopDrag);
+
+    handle.addEventListener('keydown', (event) => {
+      const current = Number.parseFloat(handle.getAttribute('aria-valuenow') || '52');
+      const delta = isRtl ? -5 : 5;
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        setPosition(current + delta);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setPosition(current - delta);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        setPosition(10);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        setPosition(90);
+      }
+    });
+  });
+
+  // Portfolio Cards Mobile Two-Tap State (1st tap reveals hover/gold state + "Voir le site", 2nd tap opens link)
+  if (isTouchDevice) {
+    const portfolioCardLinks = document.querySelectorAll('.clay-case .clay-case-media');
+    portfolioCardLinks.forEach((mediaLink) => {
+      mediaLink.addEventListener('click', (event) => {
+        const card = mediaLink.closest('.clay-case');
+        if (!card) return;
+        if (!card.classList.contains('is-tapped')) {
+          event.preventDefault();
+          document.querySelectorAll('.clay-case.is-tapped').forEach((other) => {
+            if (other !== card) other.classList.remove('is-tapped');
+          });
+          card.classList.add('is-tapped');
+        }
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.clay-case')) {
+        document.querySelectorAll('.clay-case.is-tapped').forEach((card) => card.classList.remove('is-tapped'));
+      }
+    });
+  }
+
+  // FAQ Accordion: Smooth 300ms ease & single item open at a time
+  document.querySelectorAll('.faq-accordion').forEach((accordion) => {
+    const items = [...accordion.querySelectorAll('details.faq-item')];
+    const closeOthers = (active) => {
+      items.forEach((other) => {
+        if (other !== active && other.open) other.open = false;
+      });
+    };
+    items.forEach((item) => {
+      item.querySelector('summary')?.addEventListener('click', () => {
+        if (!item.open) closeOthers(item);
+      });
+      item.addEventListener('toggle', () => {
+        if (item.open) closeOthers(item);
+      });
+    });
+  });
+
+  // WhatsApp Float Soft Pulse: Stops permanently for session once user interacts
+  const waFloat = document.querySelector('.whatsapp-float');
+  if (waFloat) {
+    try {
+      if (sessionStorage.getItem('web4u_wa_interacted') === '1') {
+        waFloat.classList.add('is-interacted');
+      }
+    } catch {}
+
+    document.querySelectorAll('a[href*="wa.me"], .whatsapp-float').forEach((waLink) => {
+      waLink.addEventListener('click', () => {
+        waFloat.classList.add('is-interacted');
+        try {
+          sessionStorage.setItem('web4u_wa_interacted', '1');
+        } catch {}
+      }, { once: true });
+    });
+  }
+
+  // Contact Form: 3 required fields (Name, Phone/WhatsApp, Service) + optional fields,
+  // loading state, keeps typed text on error, in-page success panel with WhatsApp fallback.
   document.querySelectorAll('form[data-async-form]').forEach((form) => {
     const submitButton = form.querySelector('button[type="submit"]');
     const originalLabel = submitButton?.textContent;
-    const language = document.documentElement.lang;
     const submittingLabels = {
+      fr: 'Envoi en cours…',
       en: 'Sending…',
-      fr: 'Envoi…',
       ar: 'جارٍ الإرسال…'
     };
     const selectedPack = new URLSearchParams(window.location.search).get('pack');
+    const selectedService = new URLSearchParams(window.location.search).get('service');
+    const selectedType = new URLSearchParams(window.location.search).get('type');
     const serviceSelect = form.querySelector('select[name="service"]');
 
     const serviceMap = {
@@ -242,7 +513,7 @@
 
     const resolveService = (pack = '') => {
       const value = pack.toLowerCase();
-      const map = serviceMap[language] || serviceMap.en;
+      const map = serviceMap[language] || serviceMap.fr;
       if (/all[- ]?in[- ]?one|tout[- ]en[- ]un|شاملة|متكاملة|growth pack|\+\s*smm\s*\+\s*seo/i.test(value)) return map.allinone;
       if (/website|site web|site|موقع|creation de site|création/i.test(value)) return map.website;
       if (/seo|référencement|تحسين|search/i.test(value)) return map.seo;
@@ -252,16 +523,6 @@
       if (/brand|branding|هوية/i.test(value)) return map.branding;
       return map.digital;
     };
-
-    const resolveServiceByKey = (serviceKey = '') => {
-      const key = serviceKey.toLowerCase();
-      const map = serviceMap[language] || serviceMap.en;
-      if (map[key]) return map[key];
-      return '';
-    };
-
-    const selectedService = new URLSearchParams(window.location.search).get('service');
-    const selectedType = new URLSearchParams(window.location.search).get('type');
 
     if (selectedPack || selectedService || selectedType) {
       const packInput = document.createElement('input');
@@ -279,7 +540,8 @@
           return (svcNorm && (val === svcNorm || txt === svcNorm)) ||
             (typeNorm && (val === typeNorm || txt.includes(typeNorm)));
         });
-        const suggestedService = exactOption?.value || resolveServiceByKey(selectedService) || resolveService(selectedPack || selectedType || selectedService);
+        const map = serviceMap[language] || serviceMap.fr;
+        const suggestedService = exactOption?.value || map[svcNorm] || resolveService(selectedPack || selectedType || selectedService);
         if (suggestedService) {
           const matchedOption = [...serviceSelect.options].find((o) => o.value.toLowerCase() === suggestedService.toLowerCase());
           if (matchedOption) serviceSelect.value = matchedOption.value;
@@ -295,7 +557,7 @@
         };
         const packNotice = document.createElement('p');
         packNotice.className = 'selected-pack-note';
-        packNotice.textContent = packLabels[language] || packLabels.en;
+        packNotice.textContent = packLabels[language] || packLabels.fr;
         form.prepend(packNotice);
       }
     }
@@ -325,43 +587,92 @@
       input.addEventListener('change', () => clearFieldError(input));
     });
 
+    const whatsappQuoteBtn = form.querySelector('[data-whatsapp-quote]');
+    const buildWhatsappUrl = () => {
+      const name = form.querySelector('input[name="name"]')?.value.trim() || '';
+      const phone = form.querySelector('input[name="phone"]')?.value.trim() || '';
+      const service = serviceSelect?.value || selectedPack || selectedType || '';
+      const budget = form.querySelector('select[name="budget"]')?.value || '';
+      const msg = form.querySelector('textarea[name="message"]')?.value.trim() || '';
+      const greetings = {
+        en: 'Hello Web4U, I want a free mockup and quote for my business.',
+        fr: 'Bonjour Web4U, je veux une maquette gratuite et un devis pour mon entreprise.',
+        ar: 'مرحباً Web4U، أود الحصول على نموذج مجاني وعرض سعر لمشروعي.'
+      };
+      const labelsMap = {
+        en: { name: 'Name', phone: 'Phone', service: 'Service', budget: 'Budget', details: 'Details' },
+        fr: { name: 'Nom', phone: 'Téléphone', service: 'Service', budget: 'Budget', details: 'Détails' },
+        ar: { name: 'الاسم', phone: 'الهاتف', service: 'الخدمة', budget: 'الميزانية', details: 'التفاصيل' }
+      };
+      const lbl = labelsMap[language] || labelsMap.fr;
+      const parts = [greetings[language] || greetings.fr];
+      if (name) parts.push(`${lbl.name}: ${name}`);
+      if (phone) parts.push(`${lbl.phone}: ${phone}`);
+      if (service) parts.push(`${lbl.service}: ${service}`);
+      if (budget) parts.push(`${lbl.budget}: ${budget}`);
+      if (msg) parts.push(`${lbl.details}: ${msg}`);
+      return `https://wa.me/212694360941?text=${encodeURIComponent(parts.join('\n'))}`;
+    };
+
+    if (whatsappQuoteBtn) {
+      const updateWhatsappHref = () => {
+        whatsappQuoteBtn.href = buildWhatsappUrl();
+      };
+      updateWhatsappHref();
+      form.addEventListener('input', updateWhatsappHref);
+      form.addEventListener('change', updateWhatsappHref);
+    }
+
+    const renderStatus = (type, html) => {
+      let status = form.querySelector('.form-status');
+      if (!status) {
+        status = document.createElement('div');
+        status.setAttribute('tabindex', '-1');
+        form.append(status);
+      }
+      status.className = `form-status ${type}`;
+      status.setAttribute('role', type === 'is-error' ? 'alert' : 'status');
+      status.innerHTML = html;
+      status.focus({ preventScroll: true });
+    };
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      const waFallback = buildWhatsappUrl();
+
       const localMessages = {
-        en: 'The form cannot be tested from a local HTML file. Run “npm run dev” and open the HTTP address shown in the terminal.',
-        fr: 'Le formulaire ne peut pas être testé depuis un fichier HTML local. Lancez « npm run dev » puis ouvrez l’adresse HTTP affichée dans le terminal.',
-        ar: 'لا يمكن اختبار النموذج من ملف HTML محلي. شغّل « npm run dev » ثم افتح عنوان HTTP الظاهر في الطرفية.'
+        en: 'Form submission is inactive on local file:// URLs. Run "npm run dev" or write to us directly on WhatsApp.',
+        fr: 'L’envoi ne fonctionne pas depuis un fichier local (file://). Lancez « npm run dev » ou écrivez-nous directement sur WhatsApp.',
+        ar: 'لا يعمل إرسال النموذج عبر فتح الملف محلياً. تواصل معنا مباشرة عبر واتساب.'
       };
       const offlineMessages = {
-        en: 'You appear to be offline. Please check your internet connection or message us on WhatsApp.',
-        fr: 'Vous semblez hors ligne. Vérifiez votre connexion Internet ou contactez-nous sur WhatsApp.',
-        ar: 'يبدو أنك غير متصل بالإنترنت. يرجى التحقق من الاتصال أو مراسلتنا عبر واتساب.'
+        en: 'You appear to be offline. Your typed message is kept — check your connection or use WhatsApp.',
+        fr: 'Vous semblez hors ligne. Vos informations sont conservées — vérifiez votre connexion ou passez par WhatsApp.',
+        ar: 'يبدو أنك غير متصل بالإنترنت. بياناتك محفوظة — تحقق من الاتصال أو تواصل عبر واتساب.'
       };
       const errorMessages = {
-        en: 'Your message could not be sent. Please try again or contact us on WhatsApp.',
-        fr: 'Votre message n’a pas pu être envoyé. Réessayez ou contactez-nous sur WhatsApp.',
-        ar: 'تعذر إرسال رسالتك. حاول مرة أخرى أو تواصل معنا عبر واتساب.'
+        en: 'Could not submit right now. Your details are still filled above — try again or send via WhatsApp.',
+        fr: 'L’envoi a échoué pour le moment. Vos informations restent saisies ci-dessus — réessayez ou envoyez sur WhatsApp.',
+        ar: 'تعذر الإرسال حالياً. بياناتك لا تزال محفوظة أعلاه — أعد المحاولة أو أرسل عبر واتساب.'
       };
-      const showError = (message) => {
-        let status = form.querySelector('.form-status');
-        if (!status) {
-          status = document.createElement('p');
-          status.className = 'form-status is-error';
-          status.setAttribute('role', 'alert');
-          status.setAttribute('tabindex', '-1');
-          form.append(status);
-        }
-        status.textContent = message;
-        status.focus();
+      const successMessages = {
+        fr: 'Demande reçue ! Notre équipe vous répond sous 24h (Lun–Sam 09:00–19:00).',
+        en: 'Request received! Our team will reply within 24h (Mon–Sat 09:00–19:00).',
+        ar: 'تم استلام طلبك بنجاح! سيتواصل معك فريقنا خلال 24 ساعة.'
+      };
+      const waBtnText = {
+        fr: 'Continuer sur WhatsApp →',
+        en: 'Continue on WhatsApp →',
+        ar: 'المتابعة عبر واتساب ←'
       };
 
       if (window.location.protocol === 'file:') {
-        showError(localMessages[language] || localMessages.en);
+        renderStatus('is-error', `<p>${localMessages[language] || localMessages.fr}</p><div class="mt-1"><a class="btn btn-primary" target="_blank" rel="noopener" href="${waFallback}">${waBtnText[language] || waBtnText.fr}</a></div>`);
         return;
       }
 
       if (navigator.onLine === false) {
-        showError(offlineMessages[language] || offlineMessages.en);
+        renderStatus('is-error', `<p>${offlineMessages[language] || offlineMessages.fr}</p><div class="mt-1"><a class="btn btn-primary" target="_blank" rel="noopener" href="${waFallback}">${waBtnText[language] || waBtnText.fr}</a></div>`);
         return;
       }
 
@@ -372,9 +683,9 @@
           fr: 'Veuillez saisir votre nom (au moins 2 caractères).',
           ar: 'يرجى إدخال اسمك (حرفين على الأقل).'
         };
-        const msg = nameErrors[language] || nameErrors.en;
+        const msg = nameErrors[language] || nameErrors.fr;
         setFieldError(nameInput, msg);
-        showError(msg);
+        renderStatus('is-error', `<p>${msg}</p>`);
         nameInput.focus();
         return;
       }
@@ -386,9 +697,9 @@
           fr: 'Veuillez saisir une adresse email valide.',
           ar: 'يرجى إدخال بريد إلكتروني صالح.'
         };
-        const msg = emailErrors[language] || emailErrors.en;
+        const msg = emailErrors[language] || emailErrors.fr;
         setFieldError(emailInput, msg);
-        showError(msg);
+        renderStatus('is-error', `<p>${msg}</p>`);
         emailInput.focus();
         return;
       }
@@ -403,9 +714,9 @@
             fr: 'Veuillez saisir un numéro de téléphone marocain valide (ex. 06 12 34 56 78 ou +212 612 345 678).',
             ar: 'يرجى إدخال رقم هاتف مغربي صالح (مثال: 0612345678 أو 212612345678+).'
           };
-          const msg = phoneErrors[language] || phoneErrors.en;
+          const msg = phoneErrors[language] || phoneErrors.fr;
           setFieldError(phoneInput, msg);
-          showError(msg);
+          renderStatus('is-error', `<p>${msg}</p>`);
           phoneInput.focus();
           return;
         }
@@ -415,34 +726,20 @@
       if (serviceSelect && !serviceSelect.value) {
         const svcErrors = {
           en: 'Please select a service or package.',
-          fr: 'Veuillez sélectionner un service ou un pack.',
-          ar: 'يرجى اختيار الخدمة أو الباقة المطلوبة.'
+          fr: 'Veuillez sélectionner un service.',
+          ar: 'يرجى اختيار الخدمة المطلوبة.'
         };
-        const msg = svcErrors[language] || svcErrors.en;
+        const msg = svcErrors[language] || svcErrors.fr;
         setFieldError(serviceSelect, msg);
-        showError(msg);
+        renderStatus('is-error', `<p>${msg}</p>`);
         serviceSelect.focus();
-        return;
-      }
-
-      const msgInput = form.querySelector('textarea[name="message"]');
-      if (msgInput && msgInput.required && msgInput.value.trim().length < 8) {
-        const msgErrors = {
-          en: 'Please add a short description of your project (at least 8 characters).',
-          fr: 'Veuillez décrire brièvement votre projet (au moins 8 caractères).',
-          ar: 'يرجى كتابة نبذة قصيرة عن مشروعك (8 أحرف على الأقل).'
-        };
-        const msg = msgErrors[language] || msgErrors.en;
-        setFieldError(msgInput, msg);
-        showError(msg);
-        msgInput.focus();
         return;
       }
 
       if (submitButton) {
         submitButton.disabled = true;
         submitButton.setAttribute('aria-busy', 'true');
-        submitButton.textContent = submittingLabels[language] || submittingLabels.en;
+        submitButton.textContent = submittingLabels[language] || submittingLabels.fr;
       }
 
       const controller = new AbortController();
@@ -459,10 +756,22 @@
         });
         clearTimeout(timeoutId);
         if (useCors && !response.ok) throw new Error(`HTTP ${response.status}`);
-        window.location.href = form.dataset.success || 'thank-you.html';
+        renderStatus(
+          'is-success',
+          `<p><strong>${successMessages[language] || successMessages.fr}</strong></p><div class="mt-1"><a class="btn btn-primary" target="_blank" rel="noopener" href="${waFallback}">${waBtnText[language] || waBtnText.fr}</a></div>`
+        );
+        form.reset();
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.removeAttribute('aria-busy');
+          submitButton.textContent = originalLabel;
+        }
       } catch (error) {
         clearTimeout(timeoutId);
-        showError(errorMessages[language] || errorMessages.en);
+        renderStatus(
+          'is-error',
+          `<p>${errorMessages[language] || errorMessages.fr}</p><div class="mt-1"><a class="btn btn-primary" target="_blank" rel="noopener" href="${waFallback}">${waBtnText[language] || waBtnText.fr}</a></div>`
+        );
         if (submitButton) {
           submitButton.disabled = false;
           submitButton.removeAttribute('aria-busy');
@@ -470,255 +779,143 @@
         }
       }
     });
-
-    const whatsappQuoteBtn = form.querySelector('[data-whatsapp-quote]');
-    if (whatsappQuoteBtn) {
-      const budgetSelect = form.querySelector('select[name="budget"]');
-      const updateWhatsappHref = () => {
-        const name = form.querySelector('input[name="name"]')?.value.trim() || '';
-        const phone = form.querySelector('input[name="phone"]')?.value.trim() || '';
-        const service = serviceSelect?.value || selectedPack || selectedType || '';
-        const budget = budgetSelect?.value || '';
-        const msg = form.querySelector('textarea[name="message"]')?.value.trim() || '';
-        const greetings = {
-          en: 'Hello Web4U, I want a free mockup and quote for my business.',
-          fr: 'Bonjour Web4U, je veux une maquette gratuite et un devis pour mon entreprise.',
-          ar: 'مرحباً Web4U، أود الحصول على نموذج مجاني وعرض سعر لمشروعي.'
-        };
-        const labelsMap = {
-          en: { name: 'Name', phone: 'Phone', service: 'Service', budget: 'Budget', details: 'Details' },
-          fr: { name: 'Nom', phone: 'Téléphone', service: 'Service', budget: 'Budget', details: 'Détails' },
-          ar: { name: 'الاسم', phone: 'الهاتف', service: 'الخدمة', budget: 'الميزانية', details: 'التفاصيل' }
-        };
-        const lbl = labelsMap[language] || labelsMap.fr;
-        const parts = [greetings[language] || greetings.fr];
-        if (name) parts.push(`${lbl.name}: ${name}`);
-        if (phone) parts.push(`${lbl.phone}: ${phone}`);
-        if (service) parts.push(`${lbl.service}: ${service}`);
-        if (budget) parts.push(`${lbl.budget}: ${budget}`);
-        if (msg) parts.push(`${lbl.details}: ${msg}`);
-        whatsappQuoteBtn.href = `https://wa.me/212694360941?text=${encodeURIComponent(parts.join('\n'))}`;
-      };
-      updateWhatsappHref();
-      form.addEventListener('input', updateWhatsappHref);
-      form.addEventListener('change', updateWhatsappHref);
-    }
-
-    window.addEventListener('pageshow', () => {
-      if (!submitButton) return;
-      submitButton.disabled = false;
-      submitButton.removeAttribute('aria-busy');
-      submitButton.textContent = originalLabel;
-    });
   });
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  if (!reduceMotion) {
-    document.documentElement.classList.add('motion-ready');
-
-    const revealTargets = [
-      ...document.querySelectorAll('[data-aos], .section-heading, .page-hero .container, .blog-hero-grid')
-    ];
-
-    revealTargets.forEach((element, index) => {
-      element.setAttribute('data-reveal', element.dataset.aos?.includes('left') ? 'left' : element.dataset.aos?.includes('right') ? 'right' : 'up');
-      const declaredDelay = Number.parseInt(element.dataset.aosDelay || '0', 10);
-      element.style.setProperty('--reveal-delay', `${Math.min(declaredDelay || (index % 4) * 45, 240)}ms`);
-    });
-
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.04, rootMargin: '0px 0px -3% 0px' });
-
-    revealTargets.forEach((element) => revealObserver.observe(element));
-  }
-
-  if (canHover && !reduceMotion) {
-    let spotlightFrame;
-    document.addEventListener('pointermove', (event) => {
-      if (spotlightFrame) cancelAnimationFrame(spotlightFrame);
-      spotlightFrame = requestAnimationFrame(() => {
-        document.documentElement.style.setProperty('--cursor-x', `${event.clientX}px`);
-        document.documentElement.style.setProperty('--cursor-y', `${event.clientY}px`);
-      });
-    }, { passive: true });
-
-    const tiltTargets = document.querySelectorAll('.glass-card, .journal-card, .issue-card');
-    tiltTargets.forEach((card) => {
-      card.classList.add('tilt-card');
-      card.addEventListener('pointermove', (event) => {
-        const bounds = card.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width;
-        const y = (event.clientY - bounds.top) / bounds.height;
-        card.style.setProperty('--pointer-x', `${x * 100}%`);
-        card.style.setProperty('--pointer-y', `${y * 100}%`);
-        card.style.setProperty('--tilt-x', `${(0.5 - y) * 8}deg`);
-        card.style.setProperty('--tilt-y', `${(x - 0.5) * 10}deg`);
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.setProperty('--tilt-x', '0deg');
-        card.style.setProperty('--tilt-y', '0deg');
-      });
-    });
-
-    document.querySelectorAll('.hero-media').forEach((media) => {
-      media.addEventListener('pointermove', (event) => {
-        const bounds = media.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width;
-        const y = (event.clientY - bounds.top) / bounds.height;
-        media.style.setProperty('--hero-tilt-x', `${(0.5 - y) * 5}deg`);
-        media.style.setProperty('--hero-tilt-y', `${(x - 0.5) * 7}deg`);
-      });
-      media.addEventListener('pointerleave', () => {
-        media.style.setProperty('--hero-tilt-x', '0deg');
-        media.style.setProperty('--hero-tilt-y', '0deg');
-      });
-    });
-
-    document.querySelectorAll('.btn').forEach((button) => {
-      button.addEventListener('pointermove', (event) => {
-        const bounds = button.getBoundingClientRect();
-        button.style.setProperty('--magnetic-x', `${(event.clientX - bounds.left - bounds.width / 2) * 0.08}px`);
-        button.style.setProperty('--magnetic-y', `${(event.clientY - bounds.top - bounds.height / 2) * 0.12}px`);
-      });
-      button.addEventListener('pointerleave', () => {
-        button.style.setProperty('--magnetic-x', '0px');
-        button.style.setProperty('--magnetic-y', '0px');
-      });
-    });
-  }
-
-  const filterButtons = document.querySelectorAll('.portfolio-filters [data-filter]');
-  const filterCards = document.querySelectorAll('.portfolio-filter-grid [data-category]');
+  // Portfolio Filter Buttons
+  const filterButtons = document.querySelectorAll('[data-filter]');
+  const filterCards = document.querySelectorAll('[data-category]');
   if (filterButtons.length && filterCards.length) {
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const target = btn.dataset.filter;
-        filterButtons.forEach((item) => {
-          const active = item === btn;
-          item.classList.toggle('is-active', active);
-          item.setAttribute('aria-pressed', String(active));
+        const value = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
         });
         filterCards.forEach((card) => {
           const categories = (card.dataset.category || '').split(/\s+/);
-          const visible = target === 'all' || categories.includes(target);
-          card.classList.toggle('is-hidden', !visible);
+          const show = value === 'all' || categories.includes(value);
+          card.classList.toggle('is-hidden', !show);
         });
       });
     });
   }
 
+  // Case Detail Modal
   const caseModal = document.querySelector('.case-modal');
-  const modalTriggers = document.querySelectorAll('[data-case-modal]');
-  if (caseModal && modalTriggers.length) {
+  if (caseModal) {
+    const dialogTitle = caseModal.querySelector('[data-modal-title]');
+    const dialogSector = caseModal.querySelector('[data-modal-sector]');
+    const dialogCity = caseModal.querySelector('[data-modal-city]');
+    const dialogSummary = caseModal.querySelector('[data-modal-summary]');
+    const dialogDeliverables = caseModal.querySelector('[data-modal-deliverables]');
+    const dialogImg = caseModal.querySelector('[data-modal-img]');
+    const dialogPreview = caseModal.querySelector('[data-modal-preview]');
+    const dialogVisit = caseModal.querySelector('[data-modal-visit]');
+    const dialogQuote = caseModal.querySelector('[data-modal-quote]');
     const closeBtn = caseModal.querySelector('.case-modal-close');
-    const backdropEl = caseModal.querySelector('.case-modal-backdrop');
-    const titleEl = caseModal.querySelector('[data-modal-title]');
-    const badgeEl = caseModal.querySelector('[data-modal-sector]');
-    const cityEl = caseModal.querySelector('[data-modal-city]');
-    const previewWrap = caseModal.querySelector('[data-modal-preview]');
-    const previewImg = caseModal.querySelector('[data-modal-img]');
-    const summaryEl = caseModal.querySelector('[data-modal-summary]');
-    const listEl = caseModal.querySelector('[data-modal-deliverables]');
-    const visitLink = caseModal.querySelector('[data-modal-visit]');
-    const quoteLink = caseModal.querySelector('[data-modal-quote]');
+    const backdrop = caseModal.querySelector('.case-modal-backdrop');
     let lastTrigger = null;
 
     const closeCaseModal = () => {
       caseModal.classList.remove('is-open');
       caseModal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
+      document.body.classList.remove('modal-open');
       lastTrigger?.focus();
     };
 
-    modalTriggers.forEach((trigger) => {
+    document.querySelectorAll('[data-case-modal]').forEach((trigger) => {
       trigger.addEventListener('click', () => {
         lastTrigger = trigger;
-        if (titleEl) titleEl.textContent = trigger.dataset.title || '';
-        if (badgeEl) badgeEl.textContent = trigger.dataset.sector || '';
-        if (cityEl) cityEl.textContent = trigger.dataset.city || '';
-        if (previewWrap && previewImg) {
-          if (trigger.dataset.img) {
-            previewImg.src = trigger.dataset.img;
-            previewImg.alt = trigger.dataset.title || '';
-            previewWrap.hidden = false;
+        const { title = '', sector = '', city = '', summary = '', deliverables = '', img = '', url = '', quoteUrl = '' } = trigger.dataset;
+        if (dialogTitle) dialogTitle.textContent = title;
+        if (dialogSector) dialogSector.textContent = sector;
+        if (dialogCity) dialogCity.textContent = city;
+        if (dialogSummary) dialogSummary.textContent = summary;
+        if (dialogImg && dialogPreview) {
+          if (img) {
+            dialogImg.src = img;
+            dialogImg.alt = title;
+            dialogPreview.hidden = false;
           } else {
-            previewWrap.hidden = true;
+            dialogPreview.hidden = true;
           }
         }
-        if (summaryEl) summaryEl.textContent = trigger.dataset.summary || '';
-        if (listEl) {
-          listEl.replaceChildren();
-          (trigger.dataset.deliverables || '').split('|').filter(Boolean).forEach((item) => {
+        if (dialogVisit) {
+          dialogVisit.href = url || '#';
+          dialogVisit.style.display = url ? '' : 'none';
+        }
+        if (dialogQuote) {
+          dialogQuote.href = quoteUrl || (url ? `contact.html?type=${encodeURIComponent(title)}` : 'contact.html');
+          if (quoteUrl) {
+            dialogQuote.target = '_blank';
+            dialogQuote.rel = 'noopener noreferrer';
+          } else {
+            dialogQuote.removeAttribute('target');
+            dialogQuote.removeAttribute('rel');
+          }
+        }
+        if (dialogDeliverables) {
+          dialogDeliverables.innerHTML = '';
+          deliverables.split('|').filter(Boolean).forEach((item) => {
             const li = document.createElement('li');
             li.textContent = item.trim();
-            listEl.append(li);
+            dialogDeliverables.append(li);
           });
-        }
-        if (visitLink) {
-          if (trigger.dataset.url) {
-            visitLink.href = trigger.dataset.url;
-            visitLink.hidden = false;
-          } else {
-            visitLink.hidden = true;
-          }
-        }
-        if (quoteLink && trigger.dataset.quoteUrl) {
-          quoteLink.href = trigger.dataset.quoteUrl;
         }
         caseModal.classList.add('is-open');
         caseModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
+        document.body.classList.add('modal-open');
         closeBtn?.focus();
       });
     });
 
     closeBtn?.addEventListener('click', closeCaseModal);
-    backdropEl?.addEventListener('click', closeCaseModal);
+    backdrop?.addEventListener('click', closeCaseModal);
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && caseModal.classList.contains('is-open')) closeCaseModal();
     });
   }
 
+  // Copy Email Button
   document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    const email = btn.dataset.copyEmail;
     const original = btn.textContent;
-    const copiedMap = { en: 'Copied ✓', fr: 'Copié ✓', ar: 'تم النسخ ✓' };
     btn.addEventListener('click', async () => {
-      const value = btn.dataset.copyEmail || 'contact@agenceweb4u.com';
+      if (!email) return;
       try {
-        await navigator.clipboard.writeText(value);
-        btn.textContent = copiedMap[language] || copiedMap.en;
+        await navigator.clipboard.writeText(email);
+        const copiedMap = { en: 'Copied!', fr: 'Copié !', ar: 'تم النسخ!' };
+        btn.textContent = copiedMap[language] || copiedMap.fr;
         btn.classList.add('is-copied');
         setTimeout(() => {
           btn.textContent = original;
           btn.classList.remove('is-copied');
         }, 2000);
       } catch {
-        window.location.href = `mailto:${value}`;
+        window.location.href = `mailto:${email}`;
       }
     });
   });
 
-  const quickLinks = [...document.querySelectorAll('.services-quick-nav a[href^="#"]')];
-  if (quickLinks.length && 'IntersectionObserver' in window) {
-    const sections = quickLinks
-      .map((a) => ({ link: a, target: document.querySelector(a.getAttribute('href')) }))
-      .filter((item) => item.target);
-    if (sections.length) {
-      const navObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          sections.forEach((s) => s.link.classList.toggle('is-active', s.target === entry.target));
-        });
-      }, { rootMargin: '-25% 0px -60% 0px' });
-      sections.forEach((s) => navObserver.observe(s.target));
-    }
+  // Services Quick Nav Scroll-Spy
+  const quickNavLinks = [...document.querySelectorAll('.services-quick-nav a')];
+  if (quickNavLinks.length && 'IntersectionObserver' in window) {
+    const targetMap = new Map();
+    quickNavLinks.forEach((link) => {
+      const id = link.getAttribute('href')?.replace(/^#/, '');
+      const sec = id ? document.getElementById(id) : null;
+      if (sec) targetMap.set(sec, link);
+    });
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          quickNavLinks.forEach((l) => l.classList.remove('is-active'));
+          targetMap.get(entry.target)?.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    targetMap.forEach((_, sec) => spy.observe(sec));
   }
-
 })();

@@ -40,7 +40,7 @@ for (const filePath of files) {
   let priority = '0.7';
   let changefreq = 'weekly';
 
-  if (loc === 'https://agenceweb4u.com/' || loc.endsWith('/index.html')) {
+  if (loc === 'https://agenceweb4u.com/' || loc === 'https://agenceweb4u.com/en/' || loc === 'https://agenceweb4u.com/ar/' || loc.endsWith('/index.html')) {
     priority = loc === 'https://agenceweb4u.com/' ? '1.0' : '0.9';
     changefreq = 'weekly';
   } else if (loc.includes('services.html') || loc.includes('portfolio.html') || loc.includes('contact.html')) {
