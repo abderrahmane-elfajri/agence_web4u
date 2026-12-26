@@ -8,8 +8,8 @@
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/index.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/ar/contact.html</loc>
@@ -22,14 +22,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/contact.html"/>
   </url>
   <url>
-    <loc>https://agenceweb4u.com/ar/index.html</loc>
+    <loc>https://agenceweb4u.com/ar/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/index.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/ar/portfolio.html</loc>
@@ -72,14 +72,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/contact.html"/>
   </url>
   <url>
-    <loc>https://agenceweb4u.com/en/index.html</loc>
+    <loc>https://agenceweb4u.com/en/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/index.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/en/portfolio.html</loc>
