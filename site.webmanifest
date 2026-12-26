@@ -1,10 +1,11 @@
 {
   "name": "Agence Web4U",
   "short_name": "Web4U",
+  "lang": "fr",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B0F19",
-  "theme_color": "#0B0F19",
+  "background_color": "#050608",
+  "theme_color": "#050608",
   "icons": [
     {
       "src": "assets/images/brand/app-icon-192.png",

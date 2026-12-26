@@ -6,6 +6,10 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^agenceweb4u\.com$ [NC]
 RewriteRule ^ https://agenceweb4u.com%{REQUEST_URI} [R=301,L]
 
+RewriteRule ^fr/?$ / [R=301,L]
+RewriteRule ^fr/(.+)$ /$1 [R=301,L]
+RewriteRule ^offres/?$ /offres.html [L]
+
 ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>

@@ -380,7 +380,7 @@
       }
 
       const emailInput = form.querySelector('input[type="email"]');
-      if (emailInput && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+      if (emailInput && emailInput.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
         const emailErrors = {
           en: 'Please enter a valid email address.',
           fr: 'Veuillez saisir une adresse email valide.',
@@ -426,7 +426,7 @@
       }
 
       const msgInput = form.querySelector('textarea[name="message"]');
-      if (msgInput && msgInput.value.trim().length < 8) {
+      if (msgInput && msgInput.required && msgInput.value.trim().length < 8) {
         const msgErrors = {
           en: 'Please add a short description of your project (at least 8 characters).',
           fr: 'Veuillez décrire brièvement votre projet (au moins 8 caractères).',
@@ -476,19 +476,27 @@
       const budgetSelect = form.querySelector('select[name="budget"]');
       const updateWhatsappHref = () => {
         const name = form.querySelector('input[name="name"]')?.value.trim() || '';
+        const phone = form.querySelector('input[name="phone"]')?.value.trim() || '';
         const service = serviceSelect?.value || selectedPack || selectedType || '';
         const budget = budgetSelect?.value || '';
         const msg = form.querySelector('textarea[name="message"]')?.value.trim() || '';
         const greetings = {
-          en: 'Hello Agence Web4U, I would like a custom quote.',
-          fr: 'Bonjour Agence Web4U, je souhaite obtenir un devis sur mesure.',
-          ar: 'مرحباً وكالة ويب فور يو، أود الحصول على عرض سعر مخصص.'
+          en: 'Hello Web4U, I want a free mockup and quote for my business.',
+          fr: 'Bonjour Web4U, je veux une maquette gratuite et un devis pour mon entreprise.',
+          ar: 'مرحباً Web4U، أود الحصول على نموذج مجاني وعرض سعر لمشروعي.'
         };
-        const parts = [greetings[language] || greetings.en];
-        if (name) parts.push(`Name: ${name}`);
-        if (service) parts.push(`Service: ${service}`);
-        if (budget) parts.push(`Budget: ${budget}`);
-        if (msg) parts.push(`Details: ${msg}`);
+        const labelsMap = {
+          en: { name: 'Name', phone: 'Phone', service: 'Service', budget: 'Budget', details: 'Details' },
+          fr: { name: 'Nom', phone: 'Téléphone', service: 'Service', budget: 'Budget', details: 'Détails' },
+          ar: { name: 'الاسم', phone: 'الهاتف', service: 'الخدمة', budget: 'الميزانية', details: 'التفاصيل' }
+        };
+        const lbl = labelsMap[language] || labelsMap.fr;
+        const parts = [greetings[language] || greetings.fr];
+        if (name) parts.push(`${lbl.name}: ${name}`);
+        if (phone) parts.push(`${lbl.phone}: ${phone}`);
+        if (service) parts.push(`${lbl.service}: ${service}`);
+        if (budget) parts.push(`${lbl.budget}: ${budget}`);
+        if (msg) parts.push(`${lbl.details}: ${msg}`);
         whatsappQuoteBtn.href = `https://wa.me/212694360941?text=${encodeURIComponent(parts.join('\n'))}`;
       };
       updateWhatsappHref();

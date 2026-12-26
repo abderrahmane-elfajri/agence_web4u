@@ -8,11 +8,11 @@ const dist = join(root, 'dist');
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 
-for (const name of ['assets', 'ar', 'fr', 'insights']) await cp(join(root, name), join(dist, name), { recursive: true });
+for (const name of ['assets', 'ar', 'en', 'insights']) await cp(join(root, name), join(dist, name), { recursive: true });
 await rm(join(dist, 'assets/icons'), { recursive: true, force: true });
 await rm(join(dist, 'assets/images/brand/main-logo.png'), { force: true });
-for (const name of ['index.html', 'about.html', 'services.html', 'portfolio.html', 'blog.html', 'contact.html', 'privacy.html', 'terms.html', '404.html', 'thank-you.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', '.htaccess', '_headers']) {
-  await cp(join(root, name), join(dist, name));
+for (const name of ['index.html', 'offres.html', 'about.html', 'services.html', 'portfolio.html', 'blog.html', 'contact.html', 'privacy.html', 'terms.html', '404.html', 'thank-you.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', '.htaccess', '_headers']) {
+  try { await cp(join(root, name), join(dist, name)); } catch (err) { if (err?.code !== 'ENOENT') throw err; }
 }
 
 const css = await readFile(join(root, 'assets/css/style.css'), 'utf8');

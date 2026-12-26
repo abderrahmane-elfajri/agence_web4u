@@ -3,362 +3,392 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://agenceweb4u.com/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/index.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/index.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/index.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/ar/contact.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/contact.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/contact.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/ar/index.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/index.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/index.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/index.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/ar/portfolio.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/portfolio.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/portfolio.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/ar/services.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/services.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/services.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/services.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/services.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/contact.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/contact.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/contact.html"/>
   </url>
   <url>
-    <loc>https://agenceweb4u.com/fr/contact.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://agenceweb4u.com/en/contact.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/contact.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/contact.html"/>
   </url>
   <url>
-    <loc>https://agenceweb4u.com/fr/index.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://agenceweb4u.com/en/index.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/index.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/index.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/index.html"/>
   </url>
   <url>
-    <loc>https://agenceweb4u.com/fr/portfolio.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://agenceweb4u.com/en/portfolio.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/portfolio.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/portfolio.html"/>
   </url>
   <url>
-    <loc>https://agenceweb4u.com/fr/services.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://agenceweb4u.com/en/services.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/services.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/services.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/services.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/services.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/portfolio.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/portfolio.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/portfolio.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/services.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/services.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/services.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/services.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/services.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/about.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/about.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/about.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/about.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/ar/about.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/about.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/about.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/about.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/ar/blog.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/blog.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/blog.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/blog.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/blog.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/ar/insights/local-seo-morocco.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/insights/local-seo-morocco.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/insights/local-seo-morocco.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/insights/local-seo-morocco.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/insights/local-seo-morocco.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/insights/local-seo-morocco.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/insights/local-seo-morocco.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/ar/insights/paid-advertising-roi.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/insights/paid-advertising-roi.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/insights/paid-advertising-roi.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/insights/paid-advertising-roi.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/insights/paid-advertising-roi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/insights/paid-advertising-roi.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/insights/paid-advertising-roi.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/ar/insights/social-media-strategy.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/insights/social-media-strategy.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/insights/social-media-strategy.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/insights/social-media-strategy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/insights/social-media-strategy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/insights/social-media-strategy.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/insights/social-media-strategy.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/ar/insights/website-conversion.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/insights/website-conversion.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/insights/website-conversion.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/insights/website-conversion.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/insights/website-conversion.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/insights/website-conversion.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/insights/website-conversion.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/blog.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/blog.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/blog.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/blog.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/blog.html"/>
   </url>
   <url>
-    <loc>https://agenceweb4u.com/fr/about.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://agenceweb4u.com/en/about.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/about.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/about.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/about.html"/>
   </url>
   <url>
-    <loc>https://agenceweb4u.com/fr/blog.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://agenceweb4u.com/en/blog.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/blog.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/blog.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/blog.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/blog.html"/>
   </url>
   <url>
-    <loc>https://agenceweb4u.com/fr/insights/local-seo-morocco.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://agenceweb4u.com/en/insights/local-seo-morocco.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/insights/local-seo-morocco.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/insights/local-seo-morocco.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/insights/local-seo-morocco.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/insights/local-seo-morocco.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/insights/local-seo-morocco.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/insights/local-seo-morocco.html"/>
   </url>
   <url>
-    <loc>https://agenceweb4u.com/fr/insights/paid-advertising-roi.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://agenceweb4u.com/en/insights/paid-advertising-roi.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/insights/paid-advertising-roi.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/insights/paid-advertising-roi.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/insights/paid-advertising-roi.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/insights/paid-advertising-roi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/insights/paid-advertising-roi.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/insights/paid-advertising-roi.html"/>
   </url>
   <url>
-    <loc>https://agenceweb4u.com/fr/insights/social-media-strategy.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://agenceweb4u.com/en/insights/social-media-strategy.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/insights/social-media-strategy.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/insights/social-media-strategy.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/insights/social-media-strategy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/insights/social-media-strategy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/insights/social-media-strategy.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/insights/social-media-strategy.html"/>
   </url>
   <url>
-    <loc>https://agenceweb4u.com/fr/insights/website-conversion.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://agenceweb4u.com/en/insights/website-conversion.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/insights/website-conversion.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/insights/website-conversion.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/insights/website-conversion.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/insights/website-conversion.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/insights/website-conversion.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/insights/website-conversion.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/insights/local-seo-morocco.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/insights/local-seo-morocco.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/insights/local-seo-morocco.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/insights/local-seo-morocco.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/insights/local-seo-morocco.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/insights/local-seo-morocco.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/insights/local-seo-morocco.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/insights/paid-advertising-roi.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/insights/paid-advertising-roi.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/insights/paid-advertising-roi.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/insights/paid-advertising-roi.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/insights/paid-advertising-roi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/insights/paid-advertising-roi.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/insights/paid-advertising-roi.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/insights/social-media-strategy.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/insights/social-media-strategy.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/insights/social-media-strategy.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/insights/social-media-strategy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/insights/social-media-strategy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/insights/social-media-strategy.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/insights/social-media-strategy.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/insights/website-conversion.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/insights/website-conversion.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/insights/website-conversion.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/insights/website-conversion.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/insights/website-conversion.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/insights/website-conversion.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/insights/website-conversion.html"/>
   </url>
   <url>
+    <loc>https://agenceweb4u.com/ar/offres.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/offres.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/offres.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/offres.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/offres.html"/>
+  </url>
+  <url>
+    <loc>https://agenceweb4u.com/en/offres.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/offres.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/offres.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/offres.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/offres.html"/>
+  </url>
+  <url>
+    <loc>https://agenceweb4u.com/offres.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/offres.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/offres.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/offres.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/offres.html"/>
+  </url>
+  <url>
     <loc>https://agenceweb4u.com/ar/privacy.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/privacy.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/ar/terms.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/terms.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/terms.html"/>
   </url>
   <url>
-    <loc>https://agenceweb4u.com/fr/privacy.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://agenceweb4u.com/en/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/privacy.html"/>
   </url>
   <url>
-    <loc>https://agenceweb4u.com/fr/terms.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://agenceweb4u.com/en/terms.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/terms.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/terms.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/privacy.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/privacy.html"/>
   </url>
   <url>
     <loc>https://agenceweb4u.com/terms.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agenceweb4u.com/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/fr/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://agenceweb4u.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agenceweb4u.com/en/terms.html"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://agenceweb4u.com/ar/terms.html"/>
   </url>
 </urlset>
