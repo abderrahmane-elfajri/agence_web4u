@@ -6498,23 +6498,27 @@ small,
 .social-links-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
   margin-top: 14px;
 }
 
 .social-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  padding: 8px 14px;
+  padding: 7px 12px;
   border-radius: var(--radius-control);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   background: #141414;
   color: var(--color-white) !important;
-  font-size: 14px !important;
+  font-size: 13px !important;
   font-weight: 700;
   transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.social-pill svg {
+  flex-shrink: 0;
 }
 
 .social-pill:hover {
