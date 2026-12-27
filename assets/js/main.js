@@ -427,8 +427,9 @@
   }
 
   // FAQ Accordion: Smooth 300ms ease & single item open at a time
-  document.querySelectorAll('.faq-accordion').forEach((accordion) => {
-    const items = [...accordion.querySelectorAll('details.faq-item')];
+  // FAQ & Capabilities Accordions: Smooth 300ms ease & single item open at a time
+  document.querySelectorAll('.faq-accordion, .clay-cap-accordion').forEach((accordion) => {
+    const items = [...accordion.querySelectorAll('details')];
     const closeOthers = (active) => {
       items.forEach((other) => {
         if (other !== active && other.open) other.open = false;
