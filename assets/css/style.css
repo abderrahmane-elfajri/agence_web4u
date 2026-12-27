@@ -6960,6 +6960,185 @@ p,
   margin-inline: auto;
 }
 
+/* Interactive Clay 3D Objects Across Hero, Spotlight, Why-Us & Subpage Heroes */
+.clay-3d-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  perspective: 1100px;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.clay-3d-stage.is-grabbing {
+  cursor: grabbing;
+}
+
+.clay-3d-stage .clay-3d-sculpture {
+  width: 100%;
+  height: auto;
+  border-radius: 0 !important;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 94%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 94%);
+  filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.45));
+  transform:
+    rotateX(var(--c3d-rx, 0deg))
+    rotateY(var(--c3d-ry, 0deg))
+    translate3d(0, var(--c3d-float, 0px), 0);
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.hero-media {
+  position: relative;
+}
+
+.clay-3d-hero-float {
+  position: absolute;
+  top: -38px;
+  inset-inline-end: -34px;
+  width: clamp(8.5rem, 13vw, 11.75rem);
+  aspect-ratio: 1;
+  z-index: 8;
+}
+
+@media (max-width: 1024px) {
+  .clay-3d-hero-float {
+    display: none !important;
+  }
+}
+
+.clay-why-card {
+  background:
+    radial-gradient(circle at 80% 45%, rgba(232, 185, 79, 0.16), transparent 22rem),
+    var(--color-charcoal) !important;
+  border: 1px solid rgba(232, 185, 79, 0.28) !important;
+  border-radius: 26px !important;
+  padding: clamp(28px, 3.5vw, 40px) !important;
+  color: var(--color-white) !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 20px;
+  align-items: center;
+  box-shadow: var(--shadow-dark) !important;
+}
+
+.clay-why-card h3,
+.clay-why-card p {
+  color: var(--color-white) !important;
+}
+
+.clay-why-card p {
+  color: var(--color-dark-muted) !important;
+}
+
+@media (max-width: 640px) {
+  .clay-why-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Subpages Clay Polish: About Team, Blog Editorial, Services Packs & Portfolio Tags */
+.section--light .team-role,
+.section--stone .team-role {
+  color: var(--color-ink) !important;
+  background: rgba(232, 185, 79, 0.22);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.section--light .team-bio,
+.section--stone .team-bio {
+  color: var(--color-ink-muted) !important;
+}
+
+.section--light .team-tags span,
+.section--stone .team-tags span {
+  background: var(--color-stone) !important;
+  border-color: var(--color-hairline-light) !important;
+  color: var(--color-ink) !important;
+}
+
+.section--light .team-foot,
+.section--stone .team-foot {
+  border-top-color: var(--color-hairline-light) !important;
+}
+
+.clay-case-tags span {
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.section--light .clay-case-tags span,
+.section--stone .clay-case-tags span {
+  background: var(--color-white);
+  border: 1px solid var(--color-hairline-light);
+  color: var(--color-ink-muted);
+}
+
+.section--light .featured-story,
+.section--stone .featured-story,
+.section--light .editorial-cta,
+.section--stone .editorial-cta {
+  background: var(--color-white) !important;
+  border: 1px solid var(--color-hairline-light) !important;
+  border-radius: var(--radius-card) !important;
+  padding: clamp(24px, 3vw, 36px) !important;
+  box-shadow: var(--shadow-editorial) !important;
+}
+
+.section--light .featured-copy p,
+.section--light .editorial-cta p,
+.section--light .article-meta,
+.section--light .editorial-list li,
+.section--stone .featured-copy p,
+.section--stone .editorial-cta p {
+  color: var(--color-ink-muted) !important;
+}
+
+.section--light .custom-pack,
+.section--stone .custom-pack {
+  background: var(--color-charcoal) !important;
+  border: 1px solid rgba(232, 185, 79, 0.3) !important;
+  border-radius: 28px !important;
+  color: var(--color-white) !important;
+}
+
+.custom-pack h2,
+.custom-pack h3,
+.custom-pack .pack-list li {
+  color: var(--color-white) !important;
+  border-color: var(--color-hairline-dark) !important;
+}
+
+.custom-pack p {
+  color: var(--color-dark-muted) !important;
+}
+
+.page-hero .page-hero-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(14rem, 0.85fr) !important;
+  align-items: center;
+  gap: clamp(24px, 4.5vw, 56px);
+}
+
+@media (max-width: 900px) {
+  .page-hero .page-hero-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px !important;
+  }
+
+  .clay-3d-page {
+    justify-self: center !important;
+    width: min(72vw, 240px) !important;
+  }
+}
+
 /* Smooth Non-Blocking Entrance & Uniform Scroll Reveal */
 @keyframes web4u-page-fade {
   from { opacity: 0.9; }
