@@ -919,4 +919,78 @@
     }, { rootMargin: '-30% 0px -60% 0px' });
     targetMap.forEach((_, sec) => spy.observe(sec));
   }
+
+  // P1-4 & P2-4: Contextual mobile sticky WhatsApp message + WhatsApp click attribution
+  const pathName = (window.location.pathname || '/').toLowerCase();
+  if (stickyCta) {
+    const stickyWa = stickyCta.querySelector('a[href*="wa.me/"]');
+    if (stickyWa) {
+      let waContext = null;
+      if (pathName.includes('creation-site-web')) {
+        waContext = {
+          fr: 'Bonjour Web4U, je souhaite une maquette gratuite pour la création de mon site web à Casablanca / Maroc.',
+          en: 'Hello Web4U, I want a free mockup for custom website creation in Casablanca / Morocco.',
+          ar: 'مرحباً Web4U، أريد نموذجاً مجانياً لتصميم موقع إلكتروني في الدار البيضاء / المغرب.'
+        };
+      } else if (pathName.includes('agence-marketing-digital')) {
+        waContext = {
+          fr: 'Bonjour Web4U, je souhaite un devis pour votre accompagnement marketing digital (Reels, SEO & Meta Ads).',
+          en: 'Hello Web4U, I want a quote for digital marketing services (Reels, SEO & Meta Ads).',
+          ar: 'مرحباً Web4U، أريد عرض سعر لخدمات التسويق الرقمي (ريلز، SEO وإعلانات ميتا).'
+        };
+      } else if (pathName.includes('etude-cas-') || pathName.includes('portfolio')) {
+        waContext = {
+          fr: 'Bonjour Web4U, j’ai consulté vos études de cas et je veux une maquette gratuite pour mon entreprise.',
+          en: 'Hello Web4U, I viewed your case studies and would like a free mockup for my business.',
+          ar: 'مرحباً Web4U، اطلعت على دراسات الحالة وأريد نموذجاً مجانياً لمشروعي.'
+        };
+      } else if (pathName.includes('services')) {
+        waContext = {
+          fr: 'Bonjour Web4U, je veux discuter de mes besoins (site web, SEO, Reels ou Ads) et demander une maquette.',
+          en: 'Hello Web4U, I want to discuss my digital project needs (website, SEO, Reels, or Ads).',
+          ar: 'مرحباً Web4U، أريد مناقشة احتياجاتي الرقمية وطلب نموذج مجاني.'
+        };
+      }
+      if (waContext) {
+        const msg = waContext[language] || waContext.fr;
+        stickyWa.href = `https://wa.me/212694360941?text=${encodeURIComponent(msg)}`;
+      }
+    }
+  }
+
+  document.querySelectorAll('a[href*="wa.me/"]').forEach((link, idx) => {
+    const locationTag = link.closest('.sticky-cta')
+      ? 'sticky_mobile_bar'
+      : link.classList.contains('whatsapp-float')
+        ? 'floating_whatsapp_icon'
+        : link.closest('footer')
+          ? 'footer'
+          : link.closest('.hero, .page-hero')
+            ? 'hero_cta'
+            : `page_cta_${idx + 1}`;
+    link.dataset.waLocation = locationTag;
+
+    link.addEventListener('click', () => {
+      const payload = {
+        event: 'whatsapp_click',
+        page_path: window.location.pathname || '/',
+        page_lang: language,
+        button_location: locationTag,
+        link_text: (link.textContent || link.getAttribute('aria-label') || 'WhatsApp').trim().slice(0, 60)
+      };
+      if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push(payload);
+      }
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'whatsapp_click', {
+          page_path: payload.page_path,
+          page_lang: payload.page_lang,
+          button_location: payload.button_location
+        });
+      }
+      try {
+        window.dispatchEvent(new CustomEvent('web4u:whatsapp_click', { detail: payload }));
+      } catch (_) {}
+    });
+  });
 })();

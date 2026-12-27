@@ -43,9 +43,15 @@ for (const filePath of files) {
   if (loc === 'https://agenceweb4u.com/' || loc === 'https://agenceweb4u.com/en/' || loc === 'https://agenceweb4u.com/ar/' || loc.endsWith('/index.html')) {
     priority = loc === 'https://agenceweb4u.com/' ? '1.0' : '0.9';
     changefreq = 'weekly';
-  } else if (loc.includes('services.html') || loc.includes('portfolio.html') || loc.includes('contact.html')) {
+  } else if (loc.includes('creation-site-web-casablanca') || loc.includes('agence-marketing-digital-casablanca')) {
     priority = '0.9';
     changefreq = 'weekly';
+  } else if (loc.includes('services.html') || loc.includes('offres.html') || loc.includes('portfolio.html') || loc.includes('contact.html')) {
+    priority = '0.9';
+    changefreq = 'weekly';
+  } else if (loc.includes('etude-cas-')) {
+    priority = '0.85';
+    changefreq = 'monthly';
   } else if (loc.includes('blog.html') || loc.includes('insights/')) {
     priority = '0.8';
     changefreq = 'weekly';

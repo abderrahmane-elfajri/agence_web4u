@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { minify } from 'terser';
 import CleanCSS from 'clean-css';
@@ -11,7 +11,11 @@ await mkdir(dist, { recursive: true });
 for (const name of ['assets', 'ar', 'en', 'insights']) await cp(join(root, name), join(dist, name), { recursive: true });
 await rm(join(dist, 'assets/icons'), { recursive: true, force: true });
 await rm(join(dist, 'assets/images/brand/main-logo.png'), { force: true });
-for (const name of ['index.html', 'offres.html', 'about.html', 'services.html', 'portfolio.html', 'blog.html', 'contact.html', 'privacy.html', 'terms.html', '404.html', 'thank-you.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', '.htaccess', '_headers']) {
+const rootEntries = await readdir(root, { withFileTypes: true });
+const rootFiles = rootEntries
+  .filter((e) => e.isFile() && (e.name.endsWith('.html') || ['robots.txt', 'sitemap.xml', 'site.webmanifest', '.htaccess', '_headers'].includes(e.name)))
+  .map((e) => e.name);
+for (const name of rootFiles) {
   try { await cp(join(root, name), join(dist, name)); } catch (err) { if (err?.code !== 'ENOENT') throw err; }
 }
 
