@@ -6,7 +6,7 @@
   const isTouchDevice = window.matchMedia('(hover: none)').matches;
 
   root.removeAttribute('data-theme');
-  root.style.colorScheme = 'dark';
+  root.style.colorScheme = 'light';
 
   const header = document.querySelector('.site-header');
   const menuToggle = document.querySelector('.menu-toggle');
@@ -139,8 +139,15 @@
       en: { quote: 'Free Quote', whatsapp: 'WhatsApp Chat' },
       ar: { quote: 'عرض سعر مجاني', whatsapp: 'تواصل عبر واتساب' }
     };
+    const drawerWaMsgs = {
+      fr: 'Bonjour%20Web4U%2C%20je%20veux%20une%20maquette%20gratuite%20pour%20mon%20entreprise.',
+      en: 'Hello%20Web4U%2C%20I%20want%20a%20free%20mockup%20for%20my%20business.',
+      ar: '%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Web4U%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%D8%A7%D9%8B%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A7%D9%8B%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A.'
+    };
     const drawerLabels = drawerActionLabels[language] || drawerActionLabels.fr;
-    const contactPath = window.location.pathname.includes('/insights/') ? '../contact.html' : 'contact.html';
+    const navContactHref = navLinks.querySelector('a[data-page="contact.html"]')?.getAttribute('href')
+      || (window.location.pathname.includes('/insights/') ? '../contact.html' : 'contact.html');
+    const drawerWaHref = `https://wa.me/212694360941?text=${drawerWaMsgs[language] || drawerWaMsgs.fr}`;
     const headerLangSwitcher = document.querySelector('.lang-switcher');
 
     let drawerActions = navLinks.querySelector('.nav-drawer-actions');
@@ -148,8 +155,8 @@
       drawerActions = document.createElement('div');
       drawerActions.className = 'nav-drawer-actions';
       drawerActions.innerHTML = `
-        <a href="https://wa.me/212694360941?text=Bonjour%20Web4U%2C%20je%20veux%20une%20maquette%20gratuite%20pour%20mon%20entreprise." target="_blank" rel="noopener" class="btn btn-outline">${drawerLabels.whatsapp}</a>
-        <a href="${contactPath}" class="btn btn-primary">${drawerLabels.quote}</a>
+        <a href="${drawerWaHref}" target="_blank" rel="noopener" class="btn btn-outline">${drawerLabels.whatsapp}</a>
+        <a href="${navContactHref}" class="btn btn-primary">${drawerLabels.quote}</a>
       `;
       if (headerLangSwitcher) {
         const drawerLang = document.createElement('div');
@@ -215,11 +222,20 @@
     setMenuState(false);
   }
 
-  // Active Navigation Highlight
-  const path = window.location.pathname.split('/').pop() || 'index.html';
+  // Active Navigation Highlight (including parent-section mapping for subpages)
+  const fullPath = (window.location.pathname || '/').toLowerCase();
+  const rawFile = fullPath.split('/').pop() || 'index.html';
+  const activeTarget = fullPath.includes('/insights/')
+    ? 'blog.html'
+    : rawFile.startsWith('etude-cas-')
+      ? 'portfolio.html'
+      : ['offres.html', 'creation-site-web-casablanca.html', 'agence-marketing-digital-casablanca.html'].includes(rawFile)
+        ? 'services.html'
+        : rawFile;
+
   document.querySelectorAll('.nav-links a').forEach((link) => {
     const linkPath = new URL(link.href, window.location.href).pathname.split('/').pop() || 'index.html';
-    if (linkPath === path) {
+    if (linkPath === activeTarget && !['404.html', 'thank-you.html'].includes(rawFile)) {
       link.classList.add('active');
       link.setAttribute('aria-current', 'page');
     } else {
@@ -228,53 +244,69 @@
     }
   });
 
-  // Single Uniform Scroll Reveal across EVERY section on EVERY page (P0)
-  // Pattern: fade + translateY(24px), 600ms ease-out, runs once only, never hides Hero.
+  // Clay Motion Choreography: Masked Headlines, Section Reveals & Staggered Cards
   if (!reduceMotion) {
     root.classList.add('motion-ready');
 
-    const revealCandidates = [
+    // Wrap below-the-fold editorial headlines in masked slide-up reveal spans (safe for RTL & inline gold accents)
+    const headlineTargets = [
+      ...document.querySelectorAll('main > section:not(.hero):not(.page-hero):not(.blog-hero) .section-title, .clay-cap-lead, .clay-3d-banner h2, .cta-banner h2, .pricing-heading h2, .editorial-cta h2')
+    ];
+    headlineTargets.forEach((hEl, idx) => {
+      if (hEl.querySelector('.clay-line-mask')) return;
+      const onlySafeInline = [...hEl.children].every((c) => c.tagName === 'SPAN' || c.tagName === 'BR');
+      if (!onlySafeInline) return;
+      const html = hEl.innerHTML;
+      hEl.innerHTML = `<span class="clay-line-mask"><span class="clay-line-inner" style="--line-delay:${(idx % 3) * 55}ms">${html}</span></span>`;
+    });
+
+    const revealContainers = [
       ...document.querySelectorAll('main > section:not(.hero):not(.page-hero):not(.blog-hero) .container, main article .container.article-shell.section')
     ];
+    const staggerEls = [
+      ...document.querySelectorAll('.service-pillar-card, .clay-case, .journal-card, .price-card, .team-card, .clay-step-clean, .sector-promise-card, .maquette-step, .clay-cap-item, .faq-item')
+    ];
+    staggerEls.forEach((el, idx) => {
+      el.setAttribute('data-reveal', 'stagger');
+      el.style.setProperty('--reveal-delay', `${(idx % 4) * 65}ms`);
+    });
+    revealContainers.forEach((el) => el.setAttribute('data-reveal', 'up'));
 
-    if (revealCandidates.length) {
-      revealCandidates.forEach((el) => el.setAttribute('data-reveal', 'up'));
-
+    const allReveals = [...new Set([...revealContainers, ...staggerEls])];
+    if (allReveals.length) {
       if ('IntersectionObserver' in window) {
         const revealObserver = new IntersectionObserver((entries, observer) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add('is-revealed');
+              entry.target.querySelectorAll('.clay-line-inner').forEach((ln) => ln.classList.add('is-visible'));
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
+        }, { threshold: 0.04, rootMargin: '0px 0px -18px 0px' });
 
-        revealCandidates.forEach((el) => revealObserver.observe(el));
+        allReveals.forEach((el) => revealObserver.observe(el));
 
-        // Ensure nothing above/inside viewport on load or scrolled past stays hidden
         const ensureVisible = () => {
-          const triggerBottom = window.innerHeight + 40;
-          revealCandidates.forEach((el) => {
+          const triggerBottom = window.innerHeight + 60;
+          allReveals.forEach((el) => {
             if (el.classList.contains('is-revealed')) return;
             const rect = el.getBoundingClientRect();
             if (rect.top <= triggerBottom) {
               el.classList.add('is-revealed');
+              el.querySelectorAll('.clay-line-inner').forEach((ln) => ln.classList.add('is-visible'));
               revealObserver.unobserve(el);
             }
           });
         };
         requestAnimationFrame(ensureVisible);
         window.addEventListener('scroll', ensureVisible, { passive: true });
-        setTimeout(() => {
-          revealCandidates.forEach((el) => {
-            if (el.getBoundingClientRect().top <= window.innerHeight * 1.4) {
-              el.classList.add('is-revealed');
-            }
-          });
-        }, 700);
+        setTimeout(ensureVisible, 650);
       } else {
-        revealCandidates.forEach((el) => el.classList.add('is-revealed'));
+        allReveals.forEach((el) => {
+          el.classList.add('is-revealed');
+          el.querySelectorAll('.clay-line-inner').forEach((ln) => ln.classList.add('is-visible'));
+        });
       }
     }
   }
@@ -426,21 +458,83 @@
     });
   }
 
-  // FAQ Accordion: Smooth 300ms ease & single item open at a time
-  // FAQ & Capabilities Accordions: Smooth 300ms ease & single item open at a time
+  // FAQ & Capabilities Accordions: True Smooth Height WAAPI Animation (380ms cubic-bezier) + Single-Open
   document.querySelectorAll('.faq-accordion, .clay-cap-accordion').forEach((accordion) => {
     const items = [...accordion.querySelectorAll('details')];
-    const closeOthers = (active) => {
+    const animMap = new WeakMap();
+
+    const animateClose = (el) => {
+      const summary = el.querySelector('summary');
+      if (!summary || !el.open) return;
+      animMap.get(el)?.cancel();
+      if (reduceMotion || typeof el.animate !== 'function') {
+        el.open = false;
+        return;
+      }
+      el.classList.add('is-animating');
+      const startH = `${el.offsetHeight}px`;
+      const endH = `${summary.offsetHeight}px`;
+      const anim = el.animate([{ height: startH }, { height: endH }], {
+        duration: 340,
+        easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
+      });
+      animMap.set(el, anim);
+      anim.onfinish = () => {
+        el.open = false;
+        el.style.height = '';
+        el.classList.remove('is-animating');
+      };
+      anim.oncancel = () => {
+        el.style.height = '';
+        el.classList.remove('is-animating');
+      };
+    };
+
+    const animateOpen = (el) => {
+      const summary = el.querySelector('summary');
+      if (!summary) return;
       items.forEach((other) => {
-        if (other !== active && other.open) other.open = false;
+        if (other !== el && other.open) animateClose(other);
+      });
+      animMap.get(el)?.cancel();
+      if (reduceMotion || typeof el.animate !== 'function') {
+        el.open = true;
+        return;
+      }
+      el.classList.add('is-animating');
+      el.style.height = `${el.offsetHeight}px`;
+      el.open = true;
+      requestAnimationFrame(() => {
+        const startH = `${summary.offsetHeight}px`;
+        const endH = `${el.scrollHeight}px`;
+        el.style.height = '';
+        const anim = el.animate([{ height: startH }, { height: endH }], {
+          duration: 380,
+          easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
+        });
+        animMap.set(el, anim);
+        anim.onfinish = () => el.classList.remove('is-animating');
+        anim.oncancel = () => el.classList.remove('is-animating');
       });
     };
+
     items.forEach((item) => {
-      item.querySelector('summary')?.addEventListener('click', () => {
-        if (!item.open) closeOthers(item);
-      });
-      item.addEventListener('toggle', () => {
-        if (item.open) closeOthers(item);
+      const summary = item.querySelector('summary');
+      summary?.addEventListener('click', (event) => {
+        if (reduceMotion || typeof item.animate !== 'function') {
+          if (!item.open) {
+            items.forEach((other) => {
+              if (other !== item && other.open) other.open = false;
+            });
+          }
+          return;
+        }
+        event.preventDefault();
+        if (item.open) {
+          animateClose(item);
+        } else {
+          animateOpen(item);
+        }
       });
     });
   });
@@ -993,4 +1087,163 @@
       } catch (_) {}
     });
   });
+
+  // Desktop Smooth Wheel Inertia + Staggered Showcase Parallax + Footer Relief Shift + Magnetic Hover Cursor & Pills
+  const hasFinePointer = window.matchMedia('(pointer: fine)').matches && !isTouchDevice;
+
+  if (!reduceMotion && hasFinePointer && window.innerWidth > 900) {
+    // 1. Desktop Smooth Wheel Inertia Scroll (safely ignores modals, drawers, inputs & anchor jumps)
+    let wheelTarget = window.scrollY;
+    let wheelCurrent = window.scrollY;
+    let wheelRaf = 0;
+    let inertiaActive = false;
+
+    const stopInertia = () => {
+      inertiaActive = false;
+      if (wheelRaf) {
+        cancelAnimationFrame(wheelRaf);
+        wheelRaf = 0;
+      }
+      wheelTarget = window.scrollY;
+      wheelCurrent = window.scrollY;
+    };
+
+    const tickWheel = () => {
+      if (!inertiaActive) return;
+      const diff = wheelTarget - wheelCurrent;
+      if (Math.abs(diff) < 0.45) {
+        window.scrollTo(0, wheelTarget);
+        stopInertia();
+        return;
+      }
+      wheelCurrent += diff * 0.135;
+      window.scrollTo(0, wheelCurrent);
+      wheelRaf = requestAnimationFrame(tickWheel);
+    };
+
+    window.addEventListener('wheel', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || !event.deltaY) return;
+      if (document.body.classList.contains('menu-open') || document.querySelector('.case-modal.is-open, .case-modal[open]')) {
+        stopInertia();
+        return;
+      }
+      const scrollableAncestor = event.target.closest('select, textarea, [contenteditable="true"], .nav-links.open, .case-modal-dialog');
+      if (scrollableAncestor) return;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (maxScroll <= 0) return;
+
+      event.preventDefault();
+      if (!inertiaActive) {
+        wheelCurrent = window.scrollY;
+        wheelTarget = window.scrollY;
+        inertiaActive = true;
+      }
+      const unitMult = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? window.innerHeight : 1;
+      wheelTarget = Math.max(0, Math.min(maxScroll, wheelTarget + event.deltaY * unitMult));
+      if (!wheelRaf) wheelRaf = requestAnimationFrame(tickWheel);
+    }, { passive: false });
+
+    window.addEventListener('pointerdown', stopInertia, { passive: true });
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) stopInertia();
+    }, { passive: true });
+    window.addEventListener('hashchange', stopInertia);
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', stopInertia);
+    });
+    backToTop?.addEventListener('click', stopInertia);
+
+    // 2. Desktop Magnetic Floating Cursor Pill ("Voir ↗" / "View ↗" / "عرض ↗")
+    const cursorLabels = { fr: 'Voir ↗', en: 'View ↗', ar: 'عرض ↗' };
+    const cursorEl = document.createElement('div');
+    cursorEl.className = 'clay-cursor';
+    cursorEl.setAttribute('aria-hidden', 'true');
+    cursorEl.textContent = cursorLabels[language] || cursorLabels.fr;
+    document.body.append(cursorEl);
+
+    let cx = -120;
+    let cy = -120;
+    let tx = -120;
+    let ty = -120;
+    let cursorVisible = false;
+    let cursorRaf = 0;
+
+    const tickCursor = () => {
+      cx += (tx - cx) * 0.2;
+      cy += (ty - cy) * 0.2;
+      cursorEl.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) scale(${cursorVisible ? 1 : 0.84})`;
+      if (cursorVisible || Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) {
+        cursorRaf = requestAnimationFrame(tickCursor);
+      } else {
+        cursorRaf = 0;
+      }
+    };
+
+    document.addEventListener('pointermove', (event) => {
+      const target = event.target.closest('.hero-showcase-media, .clay-case-media, .journal-media, .featured-media');
+      if (target) {
+        tx = event.clientX + 16;
+        ty = event.clientY + 16;
+        if (!cursorVisible) {
+          cursorVisible = true;
+          cursorEl.classList.add('is-active');
+        }
+        if (!cursorRaf) cursorRaf = requestAnimationFrame(tickCursor);
+      } else if (cursorVisible) {
+        cursorVisible = false;
+        cursorEl.classList.remove('is-active');
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      cursorVisible = false;
+      cursorEl.classList.remove('is-active');
+    });
+
+    // 3. Subtle ±5px Magnetic Pull on Desktop Primary Pill Buttons
+    document.querySelectorAll('.btn-clay-dark, .nav-cta, .clay-3d-banner .btn-primary, .cta-banner .btn-primary').forEach((btn) => {
+      btn.addEventListener('pointermove', (event) => {
+        const rect = btn.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dx = ((event.clientX - (rect.left + rect.width * 0.5)) / (rect.width * 0.5)) * 5;
+        const dy = ((event.clientY - (rect.top + rect.height * 0.5)) / (rect.height * 0.5)) * 4;
+        btn.style.transform = `translate3d(${dx.toFixed(2)}px, ${(dy - 1).toFixed(2)}px, 0)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  // 4. Staggered Showcase Column Parallax & Footer Sculptural Wave Shift
+  if (!reduceMotion) {
+    const staggeredCards = [...document.querySelectorAll('.clay-showcase-grid.is-staggered > .clay-case:nth-child(2n)')];
+    const footerEl = document.querySelector('footer.footer');
+    let pxRaf = 0;
+
+    const updateParallax = () => {
+      pxRaf = 0;
+      const vh = window.innerHeight || 900;
+      if (window.innerWidth > 900) {
+        for (const card of staggeredCards) {
+          const r = card.getBoundingClientRect();
+          const progress = Math.max(-1, Math.min(1, (r.top + r.height * 0.5 - vh * 0.5) / vh));
+          card.style.setProperty('--clay-px-y', `${(progress * 26).toFixed(1)}px`);
+        }
+      }
+      if (footerEl) {
+        const fr = footerEl.getBoundingClientRect();
+        if (fr.top < vh) {
+          const vis = Math.max(0, Math.min(1, (vh - fr.top) / Math.max(fr.height, vh * 0.5)));
+          footerEl.style.setProperty('--footer-shift', `${((vis - 0.5) * -28).toFixed(1)}px`);
+        }
+      }
+    };
+
+    updateParallax();
+    window.addEventListener('scroll', () => {
+      if (!pxRaf) pxRaf = requestAnimationFrame(updateParallax);
+    }, { passive: true });
+    window.addEventListener('resize', updateParallax, { passive: true });
+  }
 })();
