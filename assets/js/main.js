@@ -1097,72 +1097,11 @@
     });
   });
 
-  // Desktop Smooth Wheel Inertia + Staggered Showcase Parallax + Footer Relief Shift + Magnetic Hover Cursor & Pills
+  // Desktop Magnetic Hover Cursor & Pills (Native OS/Compositor Scroll Unblocked)
   const hasFinePointer = window.matchMedia('(pointer: fine)').matches && !isTouchDevice;
 
   if (!reduceMotion && hasFinePointer && window.innerWidth > 900) {
-    // 1. Desktop Smooth Wheel Inertia Scroll (safely ignores modals, drawers, inputs & anchor jumps)
-    let wheelTarget = window.scrollY;
-    let wheelCurrent = window.scrollY;
-    let wheelRaf = 0;
-    let inertiaActive = false;
-
-    const stopInertia = () => {
-      inertiaActive = false;
-      if (wheelRaf) {
-        cancelAnimationFrame(wheelRaf);
-        wheelRaf = 0;
-      }
-      wheelTarget = window.scrollY;
-      wheelCurrent = window.scrollY;
-    };
-
-    const tickWheel = () => {
-      if (!inertiaActive) return;
-      const diff = wheelTarget - wheelCurrent;
-      if (Math.abs(diff) < 0.45) {
-        window.scrollTo(0, wheelTarget);
-        stopInertia();
-        return;
-      }
-      wheelCurrent += diff * 0.135;
-      window.scrollTo(0, wheelCurrent);
-      wheelRaf = requestAnimationFrame(tickWheel);
-    };
-
-    window.addEventListener('wheel', (event) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || !event.deltaY) return;
-      if (document.body.classList.contains('menu-open') || document.querySelector('.case-modal.is-open, .case-modal[open]')) {
-        stopInertia();
-        return;
-      }
-      const scrollableAncestor = event.target.closest('select, textarea, [contenteditable="true"], .nav-links.open, .case-modal-dialog');
-      if (scrollableAncestor) return;
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      if (maxScroll <= 0) return;
-
-      event.preventDefault();
-      if (!inertiaActive) {
-        wheelCurrent = window.scrollY;
-        wheelTarget = window.scrollY;
-        inertiaActive = true;
-      }
-      const unitMult = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? window.innerHeight : 1;
-      wheelTarget = Math.max(0, Math.min(maxScroll, wheelTarget + event.deltaY * unitMult));
-      if (!wheelRaf) wheelRaf = requestAnimationFrame(tickWheel);
-    }, { passive: false });
-
-    window.addEventListener('pointerdown', stopInertia, { passive: true });
-    window.addEventListener('keydown', (e) => {
-      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) stopInertia();
-    }, { passive: true });
-    window.addEventListener('hashchange', stopInertia);
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener('click', stopInertia);
-    });
-    backToTop?.addEventListener('click', stopInertia);
-
-    // 2. Desktop Magnetic Floating Cursor Pill ("Voir ↗" / "View ↗" / "عرض ↗")
+    // 1. Desktop Magnetic Floating Cursor Pill ("Voir ↗" / "View ↗" / "عرض ↗")
     const cursorLabels = { fr: 'Voir ↗', en: 'View ↗', ar: 'عرض ↗' };
     const cursorEl = document.createElement('div');
     cursorEl.className = 'clay-cursor';
