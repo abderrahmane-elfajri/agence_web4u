@@ -548,7 +548,8 @@
       dragging: false,
       lastPX: 0,
       lastPY: 0,
-      visible: true
+      visible: true,
+      needsRedraw: true
     };
 
     stage.addEventListener('pointerdown', (e) => {
@@ -608,7 +609,7 @@
     });
   }
 
-  function setupResizeObserver(stage, canvas, gl) {
+  function setupResizeObserver(stage, canvas, gl, state) {
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
@@ -617,6 +618,7 @@
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
+        if (state) state.needsRedraw = true;
       }
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
@@ -644,7 +646,7 @@
     const shadowMesh = buildShadowQuad(gl);
 
     const state = bindStageInteraction(stage, isRtl ? 0.86 : -0.86, -0.22);
-    setupResizeObserver(stage, canvas, gl);
+    setupResizeObserver(stage, canvas, gl, state);
     attachContextFallback(stage, canvas);
 
     gl.enable(gl.DEPTH_TEST);
@@ -659,10 +661,11 @@
 
     function render(now) {
       const t = reduceMotion ? 0 : (now - start) * 0.001;
-      if (!isStageNearViewport(stage, state) && frameDrawn) {
+      if (!isStageNearViewport(stage, state) && frameDrawn && !state.needsRedraw) {
         rafId = requestAnimationFrame(render);
         return;
       }
+      state.needsRedraw = false;
 
       if (!state.dragging && !reduceMotion) {
         state.yaw += state.dragVelY;
@@ -781,7 +784,7 @@
     }
 
     const state = bindStageInteraction(stage, isRtl ? 0.35 : -0.35, 0.24);
-    setupResizeObserver(stage, canvas, gl);
+    setupResizeObserver(stage, canvas, gl, state);
     attachContextFallback(stage, canvas);
 
     gl.enable(gl.DEPTH_TEST);
@@ -796,10 +799,11 @@
 
     function render(now) {
       const t = reduceMotion ? 0 : (now - start) * 0.001;
-      if (!isStageNearViewport(stage, state) && frameDrawn) {
+      if (!isStageNearViewport(stage, state) && frameDrawn && !state.needsRedraw) {
         rafId = requestAnimationFrame(render);
         return;
       }
+      state.needsRedraw = false;
 
       if (!state.dragging && !reduceMotion) {
         state.yaw += state.dragVelY;

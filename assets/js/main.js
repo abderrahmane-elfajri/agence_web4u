@@ -1013,6 +1013,10 @@
       if (sec) targetMap.set(sec, link);
     });
     const spy = new IntersectionObserver((entries) => {
+      if (window.scrollY < 220) {
+        quickNavLinks.forEach((l) => l.classList.remove('is-active'));
+        return;
+      }
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           quickNavLinks.forEach((l) => l.classList.remove('is-active'));
@@ -1021,6 +1025,11 @@
       });
     }, { rootMargin: '-30% 0px -60% 0px' });
     targetMap.forEach((_, sec) => spy.observe(sec));
+    window.addEventListener('scroll', () => {
+      if (window.scrollY < 220) {
+        quickNavLinks.forEach((l) => l.classList.remove('is-active'));
+      }
+    }, { passive: true });
   }
 
   // P1-4 & P2-4: Contextual mobile sticky WhatsApp message + WhatsApp click attribution

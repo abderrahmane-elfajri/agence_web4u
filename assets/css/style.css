@@ -32,7 +32,7 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
   scrollbar-gutter: stable;
 }
 
@@ -1752,7 +1752,14 @@ ul {
 }
 
 .legal-content {
-  max-width: 52rem;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+main:has(.article-shell) .page-hero > .container,
+main:has(.legal-content) .page-hero > .container {
+  max-width: 720px;
+  margin-inline: auto;
 }
 
 .legal-content h2 {
@@ -1770,7 +1777,7 @@ ul {
   padding-inline-start: 1.25rem;
 }
 
-.legal-content a {
+.legal-content a:not(.btn) {
   color: var(--color-ink);
   font-weight: 700;
   text-decoration: underline;
@@ -1778,8 +1785,8 @@ ul {
   text-underline-offset: 3px;
 }
 
-.section--dark .legal-content a,
-.section--charcoal .legal-content a {
+.section--dark .legal-content a:not(.btn),
+.section--charcoal .legal-content a:not(.btn) {
   color: var(--color-gold-soft);
 }
 
@@ -3680,7 +3687,7 @@ h3,
 }
 
 .faq-item[open] .faq-icon {
-  transform: rotate(45deg);
+  transform: rotate(180deg);
 }
 
 .faq-answer {
@@ -7554,12 +7561,29 @@ p,
 }
 
 .cta-banner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0.9rem;
   border-radius: 28px !important;
   padding: clamp(36px, 5vw, 60px) clamp(24px, 4vw, 48px) !important;
   background:
     radial-gradient(circle at 88% 15%, rgba(232, 185, 79, 0.14), transparent 24rem),
     var(--color-charcoal) !important;
   border: 1px solid rgba(232, 185, 79, 0.25) !important;
+}
+
+.cta-banner h1,
+.cta-banner h2,
+.cta-banner h3,
+.cta-banner p,
+.cta-banner .section-subtitle {
+  max-width: min(44ch, 100%);
+  margin-inline: auto;
+}
+
+.cta-banner .contact-actions {
+  justify-content: center;
 }
 
 .cta-trust-line {
