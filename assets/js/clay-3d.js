@@ -69,7 +69,7 @@
 
   function createWebGLContext(canvas) {
     try {
-      const opts = { alpha: true, antialias: true, powerPreference: 'high-performance', premultipliedAlpha: true };
+      const opts = { alpha: true, antialias: true, powerPreference: 'high-performance', premultipliedAlpha: true, preserveDrawingBuffer: true };
       return canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts);
     } catch (_) {
       return null;
@@ -589,9 +589,23 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((entries) => {
         if (entries[0]) state.visible = entries[0].isIntersecting;
-      }, { rootMargin: '100px' }).observe(stage);
+      }, { rootMargin: '240px', threshold: 0 }).observe(stage);
     }
     return state;
+  }
+
+  function isStageNearViewport(stage, state) {
+    const r = stage.getBoundingClientRect();
+    const inView = r.width > 0 && r.height > 0 && r.bottom > -240 && r.top < (window.innerHeight || 900) + 240;
+    if (inView) state.visible = true;
+    return state.visible || inView;
+  }
+
+  function attachContextFallback(stage, canvas) {
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      stage.classList.remove('is-webgl-ready');
+    });
   }
 
   function setupResizeObserver(stage, canvas, gl) {
@@ -631,6 +645,7 @@
 
     const state = bindStageInteraction(stage, isRtl ? 0.86 : -0.86, -0.22);
     setupResizeObserver(stage, canvas, gl);
+    attachContextFallback(stage, canvas);
 
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.CULL_FACE);
@@ -644,7 +659,7 @@
 
     function render(now) {
       const t = reduceMotion ? 0 : (now - start) * 0.001;
-      if (!state.visible && frameDrawn) {
+      if (!isStageNearViewport(stage, state) && frameDrawn) {
         rafId = requestAnimationFrame(render);
         return;
       }
@@ -767,6 +782,7 @@
 
     const state = bindStageInteraction(stage, isRtl ? 0.35 : -0.35, 0.24);
     setupResizeObserver(stage, canvas, gl);
+    attachContextFallback(stage, canvas);
 
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.CULL_FACE);
@@ -780,7 +796,7 @@
 
     function render(now) {
       const t = reduceMotion ? 0 : (now - start) * 0.001;
-      if (!state.visible && frameDrawn) {
+      if (!isStageNearViewport(stage, state) && frameDrawn) {
         rafId = requestAnimationFrame(render);
         return;
       }

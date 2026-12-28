@@ -63,8 +63,8 @@
   }, { passive: true });
   window.addEventListener('resize', syncScrollUI, { passive: true });
 
-  // Mobile Sticky Bar (P0): Visible on mobile on every content page;
-  // hides cleanly while contact form is on screen or soft keyboard / input is active.
+  // Mobile Sticky Bar (P0): Shows after scrolling past hero CTAs;
+  // hides cleanly on initial hero top, inside contact form, or when keyboard/input is active.
   if (stickyCta) {
     let formVisible = false;
     let inputFocused = false;
@@ -72,10 +72,14 @@
     const initialViewportHeight = window.innerHeight;
 
     const updateStickyVisibility = () => {
-      const shouldHide = formVisible || inputFocused || keyboardOpen;
+      const heroThreshold = window.scrollY < 240;
+      const shouldHide = heroThreshold || formVisible || inputFocused || keyboardOpen;
       stickyCta.classList.toggle('is-hidden', shouldHide);
       stickyCta.setAttribute('aria-hidden', String(shouldHide));
     };
+
+    window.addEventListener('scroll', updateStickyVisibility, { passive: true });
+    window.addEventListener('resize', updateStickyVisibility, { passive: true });
 
     const formContainer = document.querySelector('.contact-form-card, form[data-async-form]');
     if (formContainer && 'IntersectionObserver' in window) {
@@ -904,6 +908,7 @@
   // Case Detail Modal
   const caseModal = document.querySelector('.case-modal');
   if (caseModal) {
+    if (caseModal.parentElement !== document.body) document.body.appendChild(caseModal);
     const dialogTitle = caseModal.querySelector('[data-modal-title]');
     const dialogSector = caseModal.querySelector('[data-modal-sector]');
     const dialogCity = caseModal.querySelector('[data-modal-city]');
