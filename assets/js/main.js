@@ -42,8 +42,9 @@
     document.body.append(backToTop);
   }
 
-  // Header scroll state, scroll-progress width (scaleX), and Back-to-Top visibility
+  // Header scroll state, scroll-progress width (scaleX), and floating controls visibility
   const footerContainer = document.querySelector('footer.footer');
+  const waFloat = document.querySelector('.whatsapp-float');
   let footerVisible = false;
   let rafScroll = 0;
   const syncScrollUI = () => {
@@ -52,6 +53,7 @@
     header?.classList.toggle('scrolled', y > 24);
     const inFooterZone = footerContainer ? footerContainer.getBoundingClientRect().top < window.innerHeight - 16 : footerVisible;
     backToTop?.classList.toggle('is-visible', y > 450 && !inFooterZone);
+    waFloat?.classList.toggle('is-hidden-footer', inFooterZone);
 
     if (progressBar) {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -560,7 +562,6 @@
   });
 
   // WhatsApp Float Soft Pulse: Stops permanently for session once user interacts
-  const waFloat = document.querySelector('.whatsapp-float');
   if (waFloat) {
     try {
       if (sessionStorage.getItem('web4u_wa_interacted') === '1') {
