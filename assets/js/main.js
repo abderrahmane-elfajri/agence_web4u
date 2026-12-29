@@ -1137,7 +1137,7 @@
     };
 
     document.addEventListener('pointermove', (event) => {
-      const target = event.target.closest('.hero-showcase-media, .clay-case-media, .journal-media, .featured-media');
+      const target = event.target.closest('.hero-browser-viewport, .clay-case-media, .journal-media, .featured-media');
       if (target) {
         tx = event.clientX + 16;
         ty = event.clientY + 16;
@@ -1203,4 +1203,49 @@
     }, { passive: true });
     window.addEventListener('resize', updateParallax, { passive: true });
   }
+  // Option 1: Hero Desktop + Mobile Live Client Switcher
+  document.querySelectorAll('.hero-device-stage').forEach((stage) => {
+    const deskImg = stage.querySelector('[data-hero-desktop-img]');
+    const mobImg = stage.querySelector('[data-hero-mobile-img]');
+    const urlLabel = stage.querySelector('[data-hero-url]');
+    const extLink = stage.querySelector('[data-hero-live-link]');
+    const viewportLink = stage.querySelector('.hero-browser-viewport');
+    const mobSiteLabel = stage.querySelector('[data-hero-mobile-label]');
+    const tabs = [...stage.querySelectorAll('[data-hero-tab]')];
+    if (!deskImg || !mobImg || !tabs.length) return;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const src = tab.getAttribute('data-src');
+        const alt = tab.getAttribute('data-alt') || '';
+        const href = tab.getAttribute('data-href') || '#';
+        const url = tab.getAttribute('data-url') || '';
+        const mobPos = tab.getAttribute('data-mob-pos') || '28% top';
+        const width = tab.getAttribute('data-w') || '1440';
+        const height = tab.getAttribute('data-h') || '688';
+
+        tabs.forEach((t) => {
+          const isCurrent = t === tab;
+          t.classList.toggle('is-active', isCurrent);
+          t.setAttribute('aria-selected', String(isCurrent));
+        });
+
+        if (src) {
+          deskImg.setAttribute('src', src);
+          deskImg.setAttribute('alt', alt);
+          deskImg.setAttribute('width', width);
+          deskImg.setAttribute('height', height);
+          mobImg.setAttribute('src', src);
+          mobImg.setAttribute('alt', alt);
+          mobImg.setAttribute('width', width);
+          mobImg.setAttribute('height', height);
+          mobImg.style.objectPosition = mobPos;
+        }
+        if (urlLabel) urlLabel.textContent = url;
+        if (mobSiteLabel) mobSiteLabel.textContent = url;
+        if (extLink) extLink.setAttribute('href', href);
+        if (viewportLink) viewportLink.setAttribute('href', href);
+      });
+    });
+  });
 })();
