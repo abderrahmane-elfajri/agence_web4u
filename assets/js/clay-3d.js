@@ -418,32 +418,33 @@
         float flatDiffuse = clamp((dot(N, L1) + 0.36) / 1.36, 0.0, 1.0);
         float rimZone = smoothstep(0.09, 0.125, vLocalPos.z);
 
-        vec3 brightCeramic = vec3(0.990, 0.990, 0.995);
-        vec3 midCeramic    = vec3(0.905, 0.902, 0.930);
-        vec3 deepShadow    = vec3(0.680, 0.678, 0.742);
+        vec3 brightCeramic = vec3(0.992, 0.992, 0.997);
+        vec3 midCeramic    = vec3(0.868, 0.870, 0.908);
+        vec3 deepShadow    = vec3(0.555, 0.562, 0.648);
 
-        float domeShade = smoothstep(-0.35, 0.95, dot(N, L1));
-        vec3 col = mix(deepShadow, midCeramic, smoothstep(0.0, 0.54, domeShade));
-        col = mix(col, brightCeramic, smoothstep(0.42, 0.98, domeShade));
+        float domeShade = smoothstep(-0.32, 0.94, dot(N, L1));
+        vec3 col = mix(deepShadow, midCeramic, smoothstep(0.0, 0.52, domeShade));
+        col = mix(col, brightCeramic, smoothstep(0.42, 0.96, domeShade));
 
-        vec3 faceTone = mix(vec3(0.915, 0.912, 0.940), vec3(0.992, 0.992, 0.997), flatDiffuse);
-        col = mix(col, faceTone, rimZone * 0.84);
+        vec3 faceTone = mix(vec3(0.895, 0.895, 0.928), vec3(0.994, 0.994, 0.998), flatDiffuse);
+        col = mix(col, faceTone, rimZone * 0.88);
 
-        // Crisp cool-platinum silhouette contour so outer edge never vanishes into #F1F0F2
-        float edgeContour = smoothstep(0.44, 0.0, ndv);
-        col = mix(col, vec3(0.815, 0.814, 0.862), edgeContour * 0.38);
+        // Crisp cool-platinum silhouette contour + subtle warm bevel highlight
+        float edgeContour = smoothstep(0.48, 0.0, ndv);
+        col = mix(col, vec3(0.680, 0.686, 0.760), edgeContour * 0.44);
+        col += vec3(0.08, 0.062, 0.028) * (1.0 - rimZone) * smoothstep(0.10, 0.13, vLocalPos.z) * 0.55;
 
-        col += vec3(0.028, 0.032, 0.048) * ndl2 * (1.0 - rimZone * 0.5);
-        col += vec3(0.042, 0.034, 0.022) * pow(ndl3, 1.5);
+        col += vec3(0.032, 0.036, 0.052) * ndl2 * (1.0 - rimZone * 0.45);
+        col += vec3(0.052, 0.040, 0.022) * pow(ndl3, 1.45);
 
-        float spec = pow(max(dot(N, H1), 0.0), 34.0) * 0.09;
-        col += vec3(spec) + vec3(0.94, 0.94, 0.98) * fresnel * 0.07;
+        float spec = pow(max(dot(N, H1), 0.0), 36.0) * 0.12;
+        col += vec3(spec) + vec3(0.95, 0.95, 0.99) * fresnel * 0.09;
 
         if (uCastOrbs > 0.5) {
-          float gSh = orbShadow(vLocalPos, uGoldLocal, 0.135);
-          float bSh = orbShadow(vLocalPos, uBlackLocal, 0.118);
-          col *= (1.0 - gSh * 0.24 - bSh * 0.31);
-          col += vec3(0.055, 0.035, 0.0) * gSh * 0.3;
+          float gSh = orbShadow(vLocalPos, uGoldLocal, 0.138);
+          float bSh = orbShadow(vLocalPos, uBlackLocal, 0.122);
+          col *= (1.0 - gSh * 0.34 - bSh * 0.42);
+          col += vec3(0.065, 0.042, 0.0) * gSh * 0.35;
         }
 
         gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
