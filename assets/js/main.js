@@ -1282,7 +1282,9 @@
           t.setAttribute('aria-selected', String(active));
         });
         cards.forEach((card, cIdx) => {
-          card.classList.toggle('is-mob-active', cIdx === idx);
+          const active = cIdx === idx;
+          card.classList.toggle('is-mob-active', active);
+          if (active) card.classList.add('is-revealed');
         });
       });
     });
