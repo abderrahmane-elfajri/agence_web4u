@@ -43,12 +43,15 @@
   }
 
   // Header scroll state, scroll-progress width (scaleX), and Back-to-Top visibility
+  const footerContainer = document.querySelector('footer.footer');
+  let footerVisible = false;
   let rafScroll = 0;
   const syncScrollUI = () => {
     rafScroll = 0;
     const y = window.scrollY;
     header?.classList.toggle('scrolled', y > 24);
-    backToTop?.classList.toggle('is-visible', y > 450);
+    const inFooterZone = footerContainer ? footerContainer.getBoundingClientRect().top < window.innerHeight - 16 : footerVisible;
+    backToTop?.classList.toggle('is-visible', y > 450 && !inFooterZone);
 
     if (progressBar) {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -64,7 +67,7 @@
   window.addEventListener('resize', syncScrollUI, { passive: true });
 
   // Mobile Sticky Bar (P0): Shows after scrolling past hero CTAs;
-  // hides cleanly on initial hero top, inside contact form, or when keyboard/input is active.
+  // hides cleanly on initial hero top, inside contact form, footer zone, or keyboard/input focus.
   if (stickyCta) {
     let formVisible = false;
     let inputFocused = false;
@@ -73,13 +76,22 @@
 
     const updateStickyVisibility = () => {
       const heroThreshold = window.scrollY < 240;
-      const shouldHide = heroThreshold || formVisible || inputFocused || keyboardOpen;
+      const inFooterZone = footerContainer ? footerContainer.getBoundingClientRect().top < window.innerHeight - 16 : footerVisible;
+      const shouldHide = heroThreshold || formVisible || inFooterZone || inputFocused || keyboardOpen;
       stickyCta.classList.toggle('is-hidden', shouldHide);
       stickyCta.setAttribute('aria-hidden', String(shouldHide));
     };
 
     window.addEventListener('scroll', updateStickyVisibility, { passive: true });
     window.addEventListener('resize', updateStickyVisibility, { passive: true });
+
+    if (footerContainer && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        footerVisible = Boolean(entries[0]?.isIntersecting);
+        updateStickyVisibility();
+        syncScrollUI();
+      }, { threshold: 0.02 }).observe(footerContainer);
+    }
 
     const formContainer = document.querySelector('.contact-form-card, form[data-async-form]');
     if (formContainer && 'IntersectionObserver' in window) {
@@ -1211,18 +1223,21 @@
     const extLink = stage.querySelector('[data-hero-live-link]');
     const viewportLink = stage.querySelector('.hero-browser-viewport');
     const mobSiteLabel = stage.querySelector('[data-hero-mobile-label]');
+    const mobLiveLinks = [...stage.querySelectorAll('[data-hero-mobile-live-link]')];
     const tabs = [...stage.querySelectorAll('[data-hero-tab]')];
     if (!deskImg || !mobImg || !tabs.length) return;
 
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const src = tab.getAttribute('data-src');
+        const mobSrc = tab.getAttribute('data-mob-src') || src;
         const alt = tab.getAttribute('data-alt') || '';
         const href = tab.getAttribute('data-href') || '#';
         const url = tab.getAttribute('data-url') || '';
-        const mobPos = tab.getAttribute('data-mob-pos') || '28% top';
         const width = tab.getAttribute('data-w') || '1440';
         const height = tab.getAttribute('data-h') || '688';
+        const mobW = tab.getAttribute('data-mob-w') || '540';
+        const mobH = tab.getAttribute('data-mob-h') || '1050';
 
         tabs.forEach((t) => {
           const isCurrent = t === tab;
@@ -1235,16 +1250,40 @@
           deskImg.setAttribute('alt', alt);
           deskImg.setAttribute('width', width);
           deskImg.setAttribute('height', height);
-          mobImg.setAttribute('src', src);
+        }
+        if (mobSrc) {
+          mobImg.setAttribute('src', mobSrc);
           mobImg.setAttribute('alt', alt);
-          mobImg.setAttribute('width', width);
-          mobImg.setAttribute('height', height);
-          mobImg.style.objectPosition = mobPos;
+          mobImg.setAttribute('width', mobW);
+          mobImg.setAttribute('height', mobH);
+          mobImg.style.objectPosition = 'top center';
         }
         if (urlLabel) urlLabel.textContent = url;
         if (mobSiteLabel) mobSiteLabel.textContent = url;
         if (extLink) extLink.setAttribute('href', href);
         if (viewportLink) viewportLink.setAttribute('href', href);
+        mobLiveLinks.forEach((link) => link.setAttribute('href', href));
+      });
+    });
+  });
+
+  // Mobile Pack Tabs Switcher (#packs-preview on <= 768px)
+  document.querySelectorAll('#packs-preview').forEach((section) => {
+    const packTabs = [...section.querySelectorAll('[data-pack-tab]')];
+    const cards = [...section.querySelectorAll('.pricing-grid > .price-card')];
+    if (!packTabs.length || !cards.length) return;
+
+    packTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-pack-tab'));
+        packTabs.forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        cards.forEach((card, cIdx) => {
+          card.classList.toggle('is-mob-active', cIdx === idx);
+        });
       });
     });
   });
