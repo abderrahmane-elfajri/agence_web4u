@@ -6329,33 +6329,129 @@ p,
   to { transform: translate3d(50%, 0, 0); }
 }
 
-/* Clay Capabilities Editorial Split Section (clay_desk_2: statement left, borderless expandable list right) */
+/* Clay Capabilities Editorial Split Section (Architectural Editorial Serif + Numbered Gold Cards) */
 .clay-cap-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(2.5rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(2.25rem, 5vw, 4.75rem);
   align-items: start;
 }
 
-.clay-cap-lead {
-  font-size: clamp(1.38rem, 2.25vw, 1.92rem) !important;
-  font-weight: 500 !important;
-  line-height: 1.42 !important;
+.clay-cap-intro .eyebrow {
+  background: #faf9f7 !important;
+  border: 1px solid rgba(15, 17, 22, 0.1) !important;
+  color: #464c59 !important;
+  margin-bottom: 14px;
+}
+
+.clay-cap-title {
+  font-family: var(--font-editorial) !important;
+  font-size: clamp(2.05rem, 3.25vw, 2.95rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
   letter-spacing: -0.02em;
-  color: var(--color-ink) !important;
-  margin-bottom: 24px;
+  color: #0b0d12 !important;
+  margin: 0 0 16px !important;
+  max-width: 15.5ch;
+}
+
+[dir="rtl"] .clay-cap-title {
+  font-family: "Amiri", "Tajawal", serif !important;
+  line-height: 1.32 !important;
+  letter-spacing: 0 !important;
+  max-width: 18ch;
+}
+
+.clay-cap-accent {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-antique-gold);
+}
+
+[dir="rtl"] .clay-cap-accent {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.clay-cap-lead {
+  font-size: clamp(1rem, 0.35vw + 0.94rem, 1.08rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.62 !important;
+  letter-spacing: 0;
+  color: #464c59 !important;
+  margin-bottom: 20px;
+  max-width: 44ch;
+}
+
+.clay-cap-sectors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.clay-cap-sector-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #464c59;
+  background: #faf9f7;
+  border: 1px solid rgba(15, 17, 22, 0.1);
+  border-radius: 7px;
+  padding: 4px 9px;
+}
+
+.clay-cap-grid .seo-links-bar {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(15, 17, 22, 0.08);
+  gap: 8px;
+}
+
+.clay-cap-grid .seo-links-bar a.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 17, 22, 0.14) !important;
+  color: #12151d !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(15, 17, 22, 0.03);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-clay);
+}
+
+.clay-cap-grid .seo-links-bar a.text-link:hover {
+  background: #ffffff;
+  border-color: rgba(154, 109, 25, 0.55) !important;
+  transform: translateY(-1px);
+  gap: 8px;
 }
 
 .clay-cap-accordion {
   display: grid;
+  gap: 10px;
 }
 
 .clay-cap-item {
-  border-bottom: 1px solid var(--color-hairline-light);
+  background: #faf9f7;
+  border: 1px solid rgba(15, 17, 22, 0.09);
+  border-radius: 16px;
+  padding: 0 22px;
+  transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
 }
 
-.clay-cap-item:first-child {
-  border-top: 1px solid var(--color-hairline-light);
+.clay-cap-item:hover {
+  border-color: rgba(154, 109, 25, 0.42);
+  background: #ffffff;
+}
+
+.clay-cap-item[open] {
+  background: linear-gradient(150deg, #fcfaf5 0%, #ffffff 100%);
+  background-color: #ffffff;
+  border-color: rgba(182, 134, 42, 0.55);
+  box-shadow: 0 12px 28px rgba(15, 17, 22, 0.05), 0 0 22px rgba(212, 169, 92, 0.08);
 }
 
 .clay-cap-trigger {
@@ -6365,12 +6461,12 @@ p,
   justify-content: space-between;
   gap: 16px;
   width: 100%;
-  min-height: 68px;
-  padding: 20px 0;
-  font-size: clamp(1.2rem, 1.6vw, 1.55rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--color-ink);
+  min-height: 64px;
+  padding: 18px 0;
+  font-size: clamp(1.06rem, 1.35vw, 1.24rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #12151d;
   cursor: pointer;
   user-select: none;
   transition: color 200ms ease;
@@ -6381,46 +6477,87 @@ p,
 }
 
 .clay-cap-trigger:hover {
-  color: #8a6300;
+  color: var(--color-bronze-gold);
+}
+
+.clay-cap-trigger-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.clay-cap-num {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.15em;
+  color: #6b7280;
+  min-width: 1.6em;
+  transition: color 200ms ease;
+}
+
+.clay-cap-item[open] .clay-cap-num {
+  color: var(--color-antique-gold);
+}
+
+.clay-cap-chevron-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  border: 1px solid rgba(15, 17, 22, 0.1);
+  color: #464c59;
+  flex-shrink: 0;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.clay-cap-item[open] .clay-cap-chevron-badge {
+  background: rgba(223, 189, 126, 0.22);
+  border-color: rgba(182, 134, 42, 0.5);
+  color: var(--color-bronze-gold);
 }
 
 .clay-cap-chevron {
-  width: 22px;
-  height: 22px;
-  color: var(--color-ink-muted);
+  width: 18px;
+  height: 18px;
+  color: currentColor;
   transition: transform 300ms var(--ease-clay);
   flex-shrink: 0;
 }
 
 .clay-cap-item[open] .clay-cap-chevron {
   transform: rotate(180deg);
-  color: var(--color-ink);
 }
 
 .clay-cap-panel {
-  padding: 0 0 22px;
+  padding: 14px 0 20px;
+  border-top: 1px solid rgba(15, 17, 22, 0.06);
   animation: faq-panel-in 300ms var(--ease-clay) both;
 }
 
 .clay-cap-panel p {
-  color: var(--color-ink-muted) !important;
+  color: #464c59 !important;
+  font-size: 15px;
+  line-height: 1.6;
   margin-bottom: 14px;
 }
 
-/* Client Logos / Proof Band (clay_desk_3 subtle wordmarks) */
+/* Client Logos / Proof Band (clay_desk_3 subtle porcelain cards) */
 .clay-clients-band {
-  margin-top: clamp(48px, 6vw, 84px);
-  padding-top: clamp(40px, 5vw, 68px);
-  border-top: 1px solid var(--color-hairline-light);
+  margin-top: clamp(44px, 5.5vw, 72px);
+  padding-top: clamp(32px, 4.5vw, 56px);
+  border-top: 1px solid rgba(15, 17, 22, 0.08);
   text-align: center;
 }
 
 .clay-clients-logos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 16px;
   align-items: center;
-  margin: 24px auto 32px;
+  margin: 22px auto 28px;
 }
 
 .clay-client-wordmark {
@@ -6429,12 +6566,16 @@ p,
   align-items: center;
   gap: 4px;
   padding: 18px 16px;
-  border-radius: var(--radius-media);
-  transition: background-color 220ms ease, transform 220ms var(--ease-clay);
+  border-radius: 16px;
+  background: #faf9f7;
+  border: 1px solid rgba(15, 17, 22, 0.08);
+  transition: border-color 200ms ease, background-color 200ms ease, transform 200ms var(--ease-clay), box-shadow 200ms ease;
 }
 
 .clay-client-wordmark:hover {
-  background: var(--color-stone);
+  background: #ffffff;
+  border-color: rgba(182, 134, 42, 0.45);
+  box-shadow: 0 10px 26px rgba(15, 17, 22, 0.05);
   transform: translateY(-2px);
 }
 
@@ -9120,36 +9261,65 @@ p,
     display: none !important;
   }
 
-  .clay-cap-lead {
-    font-size: 1.08rem !important;
+  .clay-cap-intro .eyebrow {
     margin-bottom: 10px;
   }
 
+  .clay-cap-title {
+    font-size: clamp(1.65rem, 6.8vw, 2.05rem) !important;
+    margin-bottom: 12px !important;
+  }
+
+  .clay-cap-lead {
+    font-size: 0.94rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 14px;
+  }
+
   .clay-cap-sectors {
-    gap: 6px;
+    gap: 5px;
     margin-bottom: 12px;
   }
 
   .clay-cap-sector-tag {
-    font-size: 11.5px;
-    padding: 4px 10px;
+    font-size: 11px;
+    padding: 3px 8px;
   }
 
-  .seo-links-bar {
-    gap: 6px 12px;
+  .clay-cap-grid .seo-links-bar {
+    gap: 6px;
     margin-top: 12px;
     padding-top: 12px;
-    font-size: 13px;
+  }
+
+  .clay-cap-grid .seo-links-bar a.text-link {
+    min-height: 34px;
+    padding: 4px 11px;
+    font-size: 12px !important;
+  }
+
+  .clay-cap-item {
+    padding: 0 15px;
+    border-radius: 14px;
   }
 
   .clay-cap-trigger {
-    min-height: 46px;
-    padding: 10px 0;
-    font-size: 1rem;
+    min-height: 52px;
+    padding: 13px 0;
+    font-size: 0.98rem;
+  }
+
+  .clay-cap-trigger-main {
+    gap: 10px;
+  }
+
+  .clay-cap-chevron-badge {
+    width: 28px;
+    height: 28px;
   }
 
   .clay-cap-panel {
-    padding-bottom: 12px;
+    padding: 10px 0 14px;
     font-size: 13.5px;
   }
 
