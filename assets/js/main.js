@@ -52,13 +52,16 @@
     const y = window.scrollY;
     header?.classList.toggle('scrolled', y > 24);
     const inFooterZone = footerContainer ? footerContainer.getBoundingClientRect().top < window.innerHeight - 16 : footerVisible;
+    const isInputFocused = Boolean(document.activeElement && document.activeElement.matches('input:not([type="hidden"]), select, textarea'));
     backToTop?.classList.toggle('is-visible', y > 450 && !inFooterZone);
     waFloat?.classList.toggle('is-hidden-footer', inFooterZone);
+    waFloat?.classList.toggle('is-hidden-form', isInputFocused);
 
     if (progressBar) {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = scrollable > 0 ? Math.min(1, Math.max(0, y / scrollable)) : 0;
       progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      progressBar.classList.toggle('is-active', y > 36);
     }
   };
 
@@ -111,12 +114,14 @@
       if (isFormControl(event.target)) {
         inputFocused = true;
         updateStickyVisibility();
+        syncScrollUI();
       }
     });
     document.addEventListener('focusout', () => {
       setTimeout(() => {
         inputFocused = isFormControl(document.activeElement);
         updateStickyVisibility();
+        syncScrollUI();
       }, 90);
     });
 
