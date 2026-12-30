@@ -5309,9 +5309,15 @@ h3,
 }
 
 .clay-3d-hero-primary {
-  width: clamp(14.5rem, 26vw, 22rem);
+  width: clamp(18rem, 29vw, 25.5rem);
   aspect-ratio: 1;
   margin-inline: auto;
+}
+
+@media (max-width: 900px) {
+  .clay-3d-hero-primary {
+    width: min(46vw, 172px);
+  }
 }
 
 @media (min-width: 901px) {
@@ -8665,8 +8671,8 @@ p,
   background-color: var(--color-white-hero) !important;
   border-bottom: 1px solid rgba(15, 17, 22, 0.07);
   color: var(--color-ink) !important;
-  padding: clamp(36px, 5.5vh, 68px) 0 clamp(44px, 6.5vh, 80px) !important;
-  min-height: min(560px, calc(100svh - 120px)) !important;
+  padding: clamp(32px, 4.2vh, 52px) 0 clamp(36px, 5vh, 60px) !important;
+  min-height: min(540px, calc(100svh - 90px)) !important;
   display: flex;
   align-items: center;
 }
@@ -8681,11 +8687,16 @@ p,
   content: none !important;
 }
 
-.home-page .hero--clay-light .hero-grid,
-.clay-light-page .hero--clay-light .hero-grid {
+.home-page .hero--clay-light .hero-grid {
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   align-items: center;
   gap: clamp(2rem, 4.2vw, 4rem);
+}
+
+.clay-light-page .hero--clay-light .hero-grid {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
 }
 
 .home-page .hero-eyebrow,
@@ -9405,6 +9416,8 @@ p,
 
   .home-page .hero--clay-light .hero-actions,
   .clay-light-page .hero--clay-light .hero-actions {
+    display: flex !important;
+    flex-wrap: wrap;
     margin-top: 16px !important;
     gap: 10px !important;
     justify-content: flex-start;
@@ -9415,32 +9428,20 @@ p,
   .clay-light-page .hero--clay-light .hero-actions .btn-clay-dark {
     padding: 11px 20px !important;
     min-height: 44px !important;
+    min-width: 0 !important;
     font-size: 13.5px !important;
     width: auto !important;
     flex: 0 1 auto !important;
   }
 
-  .home-page .hero--clay-light .hero-actions .btn-clay-outline {
+  .home-page .hero--clay-light .hero-actions .btn-clay-outline,
+  .clay-light-page .hero--clay-light .hero-actions .btn-clay-outline {
     padding: 11px 16px !important;
     min-height: 44px !important;
+    min-width: 0 !important;
     font-size: 13.5px !important;
     width: auto !important;
     flex: 0 1 auto !important;
-  }
-
-  .clay-light-page .hero--clay-light .hero-actions .btn-clay-outline {
-    background: transparent !important;
-    border: 0 !important;
-    border-bottom: 1px solid rgba(6, 7, 10, 0.28) !important;
-    border-radius: 0 !important;
-    padding: 4px 2px !important;
-    min-height: 34px !important;
-    width: auto !important;
-    flex: 0 0 auto !important;
-    font-size: 13.5px !important;
-    font-weight: 600 !important;
-    color: var(--color-ink) !important;
-    box-shadow: none !important;
   }
 
   .home-page .hero--clay-light .hero-cta-note,
@@ -10151,29 +10152,29 @@ p,
 .services-quick-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 22px;
+  gap: 6px;
+  margin-top: 18px;
 }
 
 .services-quick-nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 6px 14px;
+  min-height: 36px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: var(--color-ink);
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(6, 7, 10, 0.14);
-  transition: background-color 180ms ease, border-color 180ms ease;
+  color: #151821;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 17, 22, 0.14);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .services-quick-nav a:hover,
 .services-quick-nav a.is-active {
-  background: var(--color-ink) !important;
-  color: var(--color-white) !important;
-  border-color: var(--color-ink) !important;
+  background: #0b0d12 !important;
+  color: #ffffff !important;
+  border-color: #0b0d12 !important;
 }
 
 .case-study-device-grid {
